@@ -72,6 +72,14 @@ def _common_rows(target,config,teacher=None):
 
 
 def fit(pairs,config,*,split,limits):
+    """Fit shared i/iii/iv/vi/vii/x family; no test or instrument I/O.
+
+    Inputs: ReferencePair complex IQ(N,) with Hz/planes, four-way grouped split,
+    DVRModelsConfig and explicit DigitalLimits. Fronts/hinge knots use
+    train_front; residuals/route merge/experts use train_residual, checkpoints
+    validation. Returns DVRModelsState; inspect fronts/dvr/boundaries/audit.
+    잔차 teacher는 teacher-drive minus frozen front이며 PA 오차가 아닙니다.
+    """
     started=perf_counter();pairs=tuple(pairs)
     if not isinstance(config,DVRModelsConfig) or not all(isinstance(p,ReferencePair) for p in pairs):
         raise ValueError('ReferencePair dataset and DVRModelsConfig required')
@@ -154,6 +162,12 @@ class DVRDrive:
 
 
 def apply(target,state,*,kind,residual_enabled=True):
+    """Frozen native family -> complex drive(valid_N,) + original sample_indices.
+
+    kind chooses i/iii/iv/vi/vii/x (or supported diagnostics); units/plane/Hz
+    must match state. x keeps hard right-boundary routing, no blending/filtering
+    to bypass a downstream fractional unsupported-band result. No refit or I/O.
+    """
     started=perf_counter()
     if not isinstance(state,DVRModelsState) or not isinstance(target,IQRecord) or target.role!='target' or contract(target)!=state.input_contract:
         raise ValueError('Target/frozen state input contract mismatch')

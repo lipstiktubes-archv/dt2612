@@ -252,6 +252,13 @@ class MockSG(_MockSession):
                 return deepcopy(audit)
 
     def transmit(self, drive, *, now):
+        """Commit one mock TX of the exact setup drive; never emits physical RF.
+
+        drive is full complex IQ(N,) digital_envelope; now is mock monotonic s.
+        Re-polls the shared power gate and checks identity/settings/waveform hash
+        and worst-case dBm limits. Returns receipt/count/audit, no IQ scaling.
+        실패는 arming을 무효화하며 다음 송신에 명시 setup이 다시 필요합니다.
+        """
         with self._exclusive():
             if not self.__ready:
                 raise ValueError('SG not setup/readback verified')
@@ -284,6 +291,13 @@ class MockSG(_MockSession):
 
 
 def setup_sg(sg, drive, request, *, monitor, now):
+    """Validate/configure/read back MockSG; return power/settings audit dict.
+
+    IQRecord drive(N,) has digital-envelope units and explicit Hz clock.
+    SGRequest levels/limits are dBm, path terms dB, now monotonic seconds.
+    Concrete PowerMonitor/ProtectionGate required; no missing-limit defaults,
+    calibration fitting, amplitude normalization, real connection or RF enable.
+    """
     if type(sg) is not MockSG:
         raise ValueError('Only concrete MockSG supported; real transport disabled')
     return sg._setup(drive, request, monitor, now)
@@ -338,6 +352,13 @@ class MockSA(_MockSession):
             return deepcopy(self._settings)
 
     def acquire(self, sg, path, *, fmt):
+        """New SG echo -> exclusive raw BIN, readback and observed record/audit.
+
+        Requires prior successful mock TX and matching explicit SA count/Hz.
+        fmt declares component dtype/endian/layout; returned IQ is exactly the
+        decoded dump (float32 selection quantizes). Units remain digital, plane
+        mock_echo_not_RF: 실측 FSW/PA/ILC teacher가 아닙니다. Existing path fails.
+        """
         with self._exclusive():
             if self.__request is None or self._readback() != self._settings:
                 raise ValueError('SA not setup or readback mismatch')

@@ -4,14 +4,14 @@
 
 이 파일이 현재 사용법의 단일 입구다. 기존 README·DELIVERY에도 실행 안내는 있었지만 초기/중간 이력과 현재 기능이 섞여 있었다. `docs/reports/`는 최근 기능·납품 근거, `docs/history/`는 이전 단계 문서다. 과거 문서의 “미구현”, 구 N6750C 표기, `artifacts/...` 경로와 실행 명령을 최신 기능/위치로 해석하지 않는다. 원문은 증거 보존을 위해 수정하지 않았다.
 
-기본 `comparison.ipynb`는 **합성/mock 데이터로 새 ILC·학습·평가**를 수행한다. 실측 PA 검증이 아니며, 제공 `xorg.wv`를 자동 teacher로 사용하지 않는다. 저장 결과를 보기만 하려면 3절을 사용한다. 이 구조 정리에서는 학습/ILC/Notebook/장비 운전을 다시 하지 않았다.
+기본 `comparison.ipynb`는 **셀별 편집형 실험 workbench**다. `comparison.run()`을 호출하지 않는다. 기본은 저장된 8그룹/512표본 데이터와 state를 실제 읽고, 선택한 ii만 2 epochs fit/apply하며, 별도 fractional mock ILC 한 trajectory를 3회 관측한다. 파일 입력/역할/SG export·TX/SA dump·readback/동결교정/ILC callback/모델 API/보정 재검증/지표·저장이 분리되어 있다. 실측 PA 검증이 아니며 `xorg.wv`를 자동 teacher로 사용하지 않는다. 저장 결과만 보려면 3절 또는 Notebook `DO_FIT=False`를 사용한다(Notebook의 나머지 mock I/O/3회 ILC는 여전히 실행되므로 읽기만 할 때는 3절).
 
 ## 2. 폴더와 환경
 
 ```text
 프로젝트 root/                 ← Python import와 Notebook working directory
 ├── README.md                  ← 이 가이드의 짧은 입구
-├── comparison.ipynb            ← 새 mock 비교 진입점
+├── comparison.ipynb            ← 셀별 편집형 mock 실험 workbench
 ├── *.py, pyproject.toml, requirements.lock.txt
 ├── docs/
 │   ├── USER_GUIDE.ko.md        ← 현재 사용법
@@ -38,13 +38,15 @@
 
 환경 요구는 `pyproject.toml`의 **Python >=3.12**다. `requirements.lock.txt`는 라이브러리/검증 도구 버전을 고정한다. 이 프로젝트의 `.venv`는 이미 준비되어 있으므로 다시 설치할 필요가 없다. 다른 컴퓨터에서 처음 준비하는 경우에만, 프로젝트 root에서 다음을 사용한다(이번 구조 정리에서는 설치하지 않음).
 
-```sh
-python3 --version
+```powershell
+python --version
 uv venv .venv
-uv pip install --python .venv/bin/python -r requirements.lock.txt
+uv pip install --python .venv -r requirements.lock.txt
 ```
 
-Notebook UI는 기존 IDE/Jupyter를 사용하고 interpreter/kernel은 **이 프로젝트 `.venv/bin/python`**을 선택한다. working directory는 `docs/`나 `results/`가 아니라 프로젝트 root다. 기본 `comparison.ipynb` 첫 코드 cell의 `settings = Settings()`가 설정 입구다. headless wrapper는 프로젝트 전용 IPC kernel을 만들며 전역 kernelspec을 설치하지 않는다. 커널/캐시는 `.runtime/`에 둔다.
+Windows VS Code에서 프로젝트 root 폴더를 열고 `comparison.ipynb` 상단 **Select Kernel → Python Environments → `.venv\\Scripts\\python.exe`**를 선택한다. 터미널도 root에서 시작한다. WSL/Linux만 `.venv/bin/python`을 쓴다. 아래 CLI 예시의 `.venv/bin/python`은 Linux 이력/서버용이며 Windows PowerShell에서는 `& .\\.venv\\Scripts\\python.exe`로 바꾼다. working directory는 `docs/`나 `results/`가 아닌 root다. 설정 입구는 Notebook `environment`의 `SAVED_RUN/MODEL_ID/DO_FIT/PHASE_MODE`, 단계별 파라미터는 6절 표에 있다. 서버용 headless wrapper는 프로젝트 전용 Unix IPC kernel을 만들고 캐시는 `.runtime/`에 둔다(Windows에서는 VS Code kernel로 셀 실행).
+
+회사 CA 환경에서는 IT가 실제 제공한 PEM 인증서 파일 경로를 확인한 후 해당 shell에 `SSL_CERT_FILE`, 필요하면 `REQUESTS_CA_BUNDLE`/도구가 지원하는 CA 설정을 지정한다. 회사 경로/인증서 내용은 이 프로젝트가 추측하거나 저장하지 않는다. TLS 검증 비활성화, `--trusted-host`, 기존 venv 삭제·재설치로 우회하지 않는다. 이미 동작하는 `.venv`는 그대로 사용한다.
 
 ## 3. 저장 결과 열람 — 재학습 없음
 
@@ -120,7 +122,31 @@ WV 쓰기는 각 I/Q component 범위와 양자화 오차를 검사한다. 예�
 
 ## 6. 새 mock 실험과 10종 선택
 
-**이 절은 향후 새 실험을 하기로 결정했을 때만 사용한다. 이번 정리에서는 실행하지 않았다.** 현재 Notebook은 10종을 함께 fit/apply하는 고정 비교다. 한 모델만 고르는 UI/CLI라고 설명하지 않는다. 저장 표 선택은 3절의 `--model`; 이미 학습한 단일 state 추론은 `candidates[model_id]`를 사용한다. 저수준 새 학습 API `comparison.fit_candidates(..., model_ids=...)`는 별도 API이며 기본 Notebook이 이를 단일 모델 실행으로 노출하지는 않는다.
+`comparison.ipynb`를 위에서 아래로 한 번 실행한 다음 원하는 셀/콜백을 직접 수정·독립 실행한다. **처음부터 전체 runner를 호출하지 않는다.** 기본 `MODEL_ID='ii'`, `DO_FIT=True`, 2 epochs이며 10종 sweep이 아니다. `DO_FIT=False`면 실제 저장 state 추론을 사용한다. `MODEL_ID`는 아래 i–x 전부 선택 가능하고 코드 분기마다 실제 모델 모듈의 fit/apply가 보인다. DVR/carrier는 기존 public API가 family 전체를 함께 fit하므로 선택 시 공유 비용이 발생한다. phase on 변경은 새 fit이 필요하다.
+
+### 실제 셀 순서·입출력·사용자 수정점
+
+| 단계 / code cell ID | public 호출 → 주요 반환 | 수정점 / 선행 |
+|---|---|---|
+| 1 `environment`, `step-guards` | imports, 새 `results/workbench-<uuid>`; `require_steps`, `new_stage`, `validate_roles` | root/kernel, SAVED_RUN/MODEL_ID/DO_FIT/PHASE_MODE; 선행 없음 |
+| 2 `file-read` | `comparison.load_run`, `waveform_io.read_bin/read_wv/read_mat`, `signal_catalog.digest/load_catalog` → input_wave, input_provenance, saved_pairs/split | 파일 path/format/component dtype/endian/interleave/count/rate/MAT 변수; 1 |
+| 3 `roles-preprocess` | identity IQ copy, 독립 target/drive ID, 원 index, plot → experiment_target/baseline_drive | 단위·기준면·전처리; 2. 외부 역할 미확정 입력은 명시 차단 |
+| 4 `instrument-settings` | `power_budget`, `ProtectionGate.arm`(mock만), MockSG/SA → request/gate/session | 가상 digital/RF 한도·dBm/dB·SA bands/count/rate; 3 |
+| 5 `sg-transfer` | `write_bin/read_bin`, `setup_sg`, `sg.transmit` → export_readback/tx_receipt | baseline drive 명시 선택; 4 |
+| 6 `sa-dump` | `setup_sa`, `sa.acquire`, `read_bin` → echo_observation/새 dump | SA acquisition·dump path/format; 5. echo는 PA 아님 |
+| 7a `frozen-calibration` | `alignment.fit_calibration/save_manifest/load_manifest` → frozen_plan/adapter | 독립 PA-bypass pilot·delay TX samples·gain·bandwidth; 3 |
+| 7b `fractional-align` | `analytic_capture`, `Journal.record`, `RawAcquisition.from_file`, `adapter.apply` → raw/aligned/mask/error | RX480/origin9/PA gain/비선형; 5+7a |
+| 8a `ilc-callbacks` | 직접 정의 `observe_mock_pa`, `update_error_step` → callback_log/update_preview | 관측·학습 함수 내용/step/stop; 4+7a+7b |
+| 8b `ilc-execute` | `ilc.run_ilc` → ILCResult/history | count/time/cost/MSE/worsening/selection/latch; 8a. 기본 3 관측은 수렴 teacher 아님 |
+| 9a `model-fit` | `phase_residual.fit`, `carrier_models.fit`, `dvr_models.fit`, `phase_models.fit`, `model_a.fit` → model_state | 모델별 memory/basis/seed/NN/phase config와 saved_pairs/split; 2 |
+| 9b `model-apply` | `phase_residual.basis/apply`, `model_a.basis/apply`, `dvr_models.apply`, `phase_models.apply` → prediction.iq/sample_indices | state/phase/기저 검사 위치; 9a+3, teacher 없는 추론 |
+| 10 `corrected-sg-sa` | 예측 frame export/readback → setup_sg/transmit/setup_sa/acquire → 새 analytic PA/adapter.apply | 보정 drive는 **9 이후** 선택; 9b+4+7a. 원 index mapping 보존 |
+| 11 `metrics-save` | `metrics.nmse`, 모델 native save/load/apply, NPZ/JSON readback → workbench_report | 실제 ID/valid interval·저장경로; 7b+10 |
+| 선택 `real-session-opt-in` | `SessionSG.setup/transmit`, `SessionSA.setup/acquire`, `SessionSG.close` | 기본 SKIP; 별도 사용자 운전승인/정확 session/OperationApproval/한도/교정/수동 arm 없으면 fail-closed |
+
+각 셀 옆 한국어 Markdown와 코드 주석에 dtype/shape/Hz/단위/기준면·반환값·side effect가 있다. 원 target는 `digital-arbitrary/digital-reference`, mock playback은 **새 프레임**의 가상 `digital_envelope/FICTIONAL-mock-playback`이다. 숫자 복제는 RF 교정이 아니다. SA echo(`mock_echo_not_RF`)와 fractional analytic PA raw는 서로 다른 파일/역할이며 echo를 ILC teacher/PA 지표로 쓰지 않는다. FIR65 유효 mask와 원 TX index는 정렬 audit/NPZ/JSON에 기록한다.
+
+재실행은 `new_stage`가 새 UUID 경로를 생성해 이전 dump/학습/trajectory를 보존한다. 상위 환경 셀을 다시 실행하면 새 run이므로 하위 셀을 순서대로 다시 실행한다. 입력/모델/장비 설정을 변경한 경우 해당 소비 셀을 재실행하고 오래된 중간변수를 섞지 않는다. `require_steps`는 누락 선행을, `validate_roles`와 public 계약은 target/drive 재사용·외국 drive 관측·단위/mode 불일치를 차단한다. 모든 임의 변수 변경을 추적하는 반응형 GUI는 아니다.
 
 | ID | 구현 구조 |
 |---|---|
@@ -143,14 +169,14 @@ DVR는 현재 hinge 후보 구현이며 논문 원정의를 재현했다고 주�
 .venv/bin/python execute_comparison_notebook.py --output-notebook comparison.new-mock.ipynb
 ```
 
-새 결과는 `results/<uuid>/`, 실행 Notebook은 `results/notebooks/comparison.new-mock.ipynb`, kernel/cache는 `.runtime/comparison-notebook/`로 간다. 설정/분할/plan/ILC ledger/모델/평가/raw/표/그림은 해당 run 안에 함께 저장한다. 새 run에는 독립 `RUN_MANIFEST.json`이 있어 과거 배포 snapshot과 분리해 이식·읽기 검증한다. 기존 run과 같은 출력 경로/Notebook 이름은 거부한다. 예전 단독 실험 Notebook/도구는 개발 이력이지 기본 진입점이 아니다.
+새 workbench 결과는 `results/workbench-<uuid>/<단계>-<uuid>/`, 실행 Notebook은 `results/notebooks/comparison.new-mock.ipynb`, kernel/cache는 `.runtime/comparison-notebook/`로 간다. 이 workbench의 최종 `saved-readback-*/workbench.json`은 입력 hash/역할/단위/원 index/frozen plan/ILC ledger/모델 경로를 연결한다. 전체 10종 비교 runner의 comparison.json/RUN_MANIFEST 형식으로 위장하지 않는다. 기존 경로/Notebook 이름은 덮어쓰지 않는다. 예전 단독 실험 Notebook/도구는 개발 이력이지 기본 진입점이 아니다.
 
-설정 위치는 `comparison.Settings`와 Notebook 첫 코드 cell이다. TX/RX 길이·rate, data/NN seed, GMP memory/powers, hidden width/epochs, digital peak/RMS, ILC observation/time/cost/convergence 조건을 확인한다. 현재 고정 generator는 8개 독립 그룹, 1 MHz 및 ±180 kHz, 고정 split seed 19/23을 요구하며 임의 값으로 확장하지 않는다. ILC는 test 파형에도 feedback 비용이 드는 별도 기준선이지 무학습 예측 모델이 아니다.
+설정 위치는 위 표의 셀별 변수와 모델 config다. 학습 입력은 기존 8개 독립 그룹·512표본·1MHz·±180kHz·고정 split을 유지한다. 새 ILC는 단일 512 TX/480 RX mock이고 학습 teacher와 분리한다. ILC는 feedback 비용이 드는 별도 기준선이지 무학습 예측 모델이 아니다.
 
 - phase: `Settings(phase_mode='off'|'on', phase_tau=..., zero_response_assumed=...)`; 적용 모델 ii/iii/iv/v/vii/ix/x, i/vi/viii은 해당 switch 비적용. mode 변경 후 기존 state를 새로 학습한 것처럼 표시하지 않는다.
 - fractional: 기본 `alignment='fixed-fractional-complex-v2'`; `fractional_manifest`, measurement delay/gain/origin, TX512/RX480, finite FIR valid support 설정을 확인한다. calibration/train에서 동결한 plan을 매 raw acquisition에 적용하고 test error로 재교정하지 않는다.
 - 현재 저장 run: 48 ILC attempts, callback ledger 70, scored PA capture 20와 실패 x raw 2를 보존. 정식 PA 평가는 **9종 / x unsupported_band**, drive-reference는 10종이다. band gate 완화·identity bypass·새 fit 없이 미평가를 성공으로 바꾸지 않는다.
-- `--reuse-comparison`은 현재 fractional Notebook이 명시 거부한다. 과거 README의 identity 재사용 명령을 쓰지 않는다. `--resume-from`은 기존 checkpoint 복구 전용 개발 경로이며 단순 결과 보기 명령이 아니다.
+- `--reuse-comparison`과 `--resume-from`은 workbench wrapper가 모두 거부한다. 저장 입력은 Notebook `SAVED_RUN`, 재fit 여부는 `DO_FIT`로 명시한다. 과거 runner 복구/identity 재사용 명령을 새 workbench 실행법으로 해석하지 않는다.
 
 ## 7. 실장비 연동과 안전 경계
 

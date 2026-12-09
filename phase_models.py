@@ -240,6 +240,10 @@ def fit(pairs,base,*,split,config=None):
 
     Fronts, knots and boundaries are reused, never refit here. Native state split
     must match exactly. Passing an ON state back as a base is explicitly refused.
+    ReferencePairs/four-way split/native CarrierState or DVRModelsState return
+    PhaseModelsState. config carries mode/tau (input-amplitude units)/zero rule;
+    native config carries NN seed/history/epochs. No files or transport effects.
+    Inspect manifest, model.fronts, model.dvr/boundaries and networks().
     """
     config=PhaseModelsConfig() if config is None else config
     if not isinstance(config,PhaseModelsConfig):raise ValueError('PhaseModelsConfig required')
@@ -331,7 +335,13 @@ def _rows(target,state):
 
 
 def apply(target,state,*,kind,phase_mode=None,residual_enabled=True):
-    """Teacher-free; assertion-only mode argument cannot toggle trained weights."""
+    """Teacher-free; assertion-only mode argument cannot toggle trained weights.
+
+    complex target(N,) -> complex128 drive(valid_N,), original raw center rows
+    and phase/route audit. kind v/ix/iii/iv/vii/x selects the trained path.
+    단위/기준면/Hz는 state와 일치해야 하며 raw front에 잔차를 한 번만 더함.
+    No state update, test-time fitting, sample padding, SG transfer or PA claim.
+    """
     started=perf_counter()
     _validate(state,phase_mode);_target(target,state)
     allowed=('v','ix') if state.family=='carrier' else ('iii','iv','vii','x')

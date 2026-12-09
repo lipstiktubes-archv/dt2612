@@ -105,6 +105,12 @@ def _raw_basis(target, front, config, teacher=None):
 
 
 def basis(target,state,*,phase_mode=None):
+    """Target(N,) -> PhaseBasis(features, raw u0, original rows, phase context).
+
+    float64 NN features follow frozen causal history; complex u0 is unchanged.
+    phase_mode asserts the trained mode, never toggles a fitted checkpoint.
+    원 단위/기준면/Hz·유효구간을 검사하며 teacher/PA 관측은 받지 않습니다.
+    """
     _validate(state,phase_mode)
     if not isinstance(target,IQRecord) or target.target_linear_gain != state.nn.audit['target_linear_gain']:
         raise ValueError('Target gain contract mismatch')
@@ -134,7 +140,15 @@ def _delta(output, scale, context):
 
 
 def fit(pairs,config,*,split,limits):
-    """New independent fit; no continuation/update that can switch trained mode."""
+    """New independent fit; no continuation/update that can switch trained mode.
+
+    ReferencePair tuple + four-way grouped split + digital limits -> frozen
+    PhaseResidualState. GMP uses train_front; NN learns teacher drive minus
+    frozen GMP on train_residual, selecting checkpoints on validation only.
+    target/teacher IQ are complex(N,) at declared Hz/planes; output is drive,
+    not PA output. seed/history/width/epochs live in config.residual; inspect
+    state.nn.audit and state.manifest. No disk/instrument I/O or test fitting.
+    """
     started = perf_counter()
     pairs = tuple(pairs)
     if not isinstance(config,PhaseResidualConfig) or not all(isinstance(p,ReferencePair) for p in pairs):
@@ -240,7 +254,12 @@ def fit(pairs,config,*,split,limits):
 
 
 def apply(target,state,*,phase_mode=None,residual_enabled=True):
-    """Teacher-free apply; phase_mode only asserts the already trained mode."""
+    """Teacher-free apply; phase_mode only asserts the already trained mode.
+
+    Target IQRecord -> complex128 drive(valid_N,) and original sample_indices.
+    raw GMP + restored residual exactly once; state carries output units/plane.
+    입력 dtype/Hz/기준면/mode를 검사하며 target/state/파일/장비는 수정 안 함.
+    """
     started = perf_counter()
     _validate(state,phase_mode)
     if not isinstance(residual_enabled,bool):

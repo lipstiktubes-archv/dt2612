@@ -266,6 +266,14 @@ def _input_contract(record):
 
 
 def fit(pairs, config, *, split):
+    """ReferencePair dataset -> frozen ModelState, train-only joint complex Ridge.
+
+    target/teacher are complex IQ(N,) with explicit Hz/units/reference planes.
+    config controls causal GMP memory/powers and fixed envelope ELM seed/taps.
+    기저 RMS/hidden 파라미터/계수는 train만 사용; test 기반 조정은 없습니다.
+    Output coefficients retain teacher-drive units, not PA-error/RF units.
+    Inspect state.labels, feature_rms, coefficients and diagnostics; no file I/O.
+    """
     started = perf_counter()
     pairs = tuple(pairs)
     if not all(isinstance(p, ReferencePair) for p in pairs) or not isinstance(config, ModelConfig):
@@ -310,6 +318,11 @@ class BasisResult:
 
 
 def basis(target, state):
+    """Target IQRecord + frozen state -> complex matrix(rows, columns) and raw indices.
+
+    기저 순서/단위/Hz/기준면을 state와 검사하고 history 밖은 제외합니다.
+    No refit/normalization update, padding or circular history; target is unchanged.
+    """
     if not isinstance(target, IQRecord) or target.role != 'target' or not isinstance(state, ModelState):
         raise ValueError('Target IQRecord and fitted ModelState required')
     if _input_contract(target) != state.input_contract:
@@ -333,6 +346,11 @@ class AppliedDrive:
 
 
 def apply(target, state):
+    """Teacher-free basis @ coefficients -> AppliedDrive(valid_N,) with original indices.
+
+    출력 단위/기준면은 state.output_units/output_reference_plane입니다.
+    No PA capture, clipping, implicit SG transfer or persistent state update.
+    """
     started = perf_counter()
     b = basis(target,state)
     y = b.matrix @ state.coefficients

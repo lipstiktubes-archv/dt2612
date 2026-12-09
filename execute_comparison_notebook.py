@@ -1,4 +1,8 @@
-"""Execute ONLY comparison.ipynb once in a fresh existing-venv Unix IPC kernel."""
+"""Execute editable comparison.ipynb once in a fresh existing-venv Unix IPC kernel.
+
+Default workload is one small selected-model fit and one bounded mock ILC,
+not the historical 48-ILC/ten-model runner. VS Code Windows uses its own kernel.
+"""
 import json
 import os
 from pathlib import Path
@@ -13,10 +17,10 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--resume-from',default=None,help='Explicit validated ILC/model checkpoint; do not refit')
     parser.add_argument('--reuse-comparison',default=None,help='Explicit completed comparison for NEW mock workflow section only')
-    parser.add_argument('--output-notebook',default='comparison.workflow.executed.ipynb')
+    parser.add_argument('--output-notebook',default='comparison.workbench.executed.ipynb')
     args=parser.parse_args()
-    if args.resume_from is not None and args.reuse_comparison is not None:
-        parser.error('Choose resume-from OR reuse-comparison, never both')
+    if args.resume_from is not None or args.reuse_comparison is not None:
+        parser.error('Historical runner flags are not workbench controls; edit SAVED_RUN/DO_FIT in the notebook')
     root=Path(__file__).resolve().parent
     runtime=root/'.runtime'/'comparison-notebook'
     kernel_root=runtime/'jupyter'
@@ -24,7 +28,7 @@ def main():
     kernel.mkdir(parents=True,exist_ok=True)
     (kernel/'kernel.json').write_text(json.dumps({
         'argv':[sys.executable,'-m','ipykernel_launcher','-f','{connection_file}'],
-        'display_name':'DPD unified synthetic comparison','language':'python'}))
+        'display_name':'DPD editable mock workbench','language':'python'}))
     os.environ.update(JUPYTER_PATH=str(kernel_root),JUPYTER_RUNTIME_DIR=str(runtime/'runtime'),
         IPYTHONDIR=str(runtime/'ipython'),JUPYTER_CONFIG_DIR=str(runtime/'config'),MPLBACKEND='Agg')
     if args.resume_from is not None:os.environ['DPD_COMPARISON_RESUME_FROM']=str(Path(args.resume_from).resolve())

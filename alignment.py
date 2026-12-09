@@ -218,6 +218,10 @@ def fit_calibration(reference, observed, *, manifest_id, basis, pilot, allowed_l
     samples each side, all-basin 1/8 grid plus 1e-7 golden refinement. Endpoints
     within 1e-4 samples are rejected. The Hann energy bandwidth gate is not a
     mathematical certificate of bandlimiting; callers must declare honest bands.
+    입력은 같은 Hz clock의 raw complex IQRecord(N,) 두 개이며 pilot/lag는
+    원 표본 index/샘플 단위입니다. 반환 AlignmentManifest는 delay·complex gain·
+    단위·기준면·FIR 응답을 동결합니다. PA-bypass 측정경로 교정이라면 PA gain을
+    pilot에 섞지 마세요. 파일/장비 부작용은 없고 저장은 save_manifest로 분리합니다.
     """
     if basis not in ('calibration', 'train'):
         raise ValueError('Fitting validation/test or candidate-specific targets is forbidden')

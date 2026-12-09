@@ -176,6 +176,14 @@ def _contract(r):
 
 
 def fit(pairs,config,*,split,limits):
+    """Fit native v/ix family from explicit synthetic ReferencePairs/four-way split.
+
+    Full-rate complex IQ(N,), Hz bank clock and declared planes are mandatory.
+    train_front fits per-carrier GMP; train_residual fits wideband residual v
+    and independent-channel direct ix NNs; validation selects, never test.
+    config holds FIR/memory/history/seed/Adam budgets; returns CarrierState
+    with fronts/residual/direct/audit. Family fitting has shared cost; no I/O.
+    """
     started=perf_counter();pairs=tuple(pairs)
     if not isinstance(config,CarrierConfig) or not all(isinstance(p,ReferencePair) for p in pairs):
         raise ValueError('CarrierConfig and ReferencePair dataset required')
@@ -269,7 +277,12 @@ class ModelOutput:
 
 
 def apply(target,state,*,kind):
-    """Teacher-free apply; filters/GMP/v_off/v/ix share one explicit raw mask."""
+    """Target -> selected native complex drive and original finite-support rows.
+
+    kind selects filters/gmp/v_off/v/ix; no teacher or PA output is accepted.
+    Output units/plane come from state, not an inferred RF calibration.
+    실제 FIR context만 사용하며 resampling/padding/장비 전송은 없습니다.
+    """
     started=perf_counter()
     if not isinstance(state,CarrierState) or not isinstance(target,IQRecord) or target.role!='target':
         raise ValueError('Target and fitted CarrierState required')

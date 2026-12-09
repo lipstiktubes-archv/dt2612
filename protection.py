@@ -98,6 +98,13 @@ class ProtectionGate:
             return deepcopy(self._audit)
 
     def arm(self, *, operator, approval_reference, now=None):
+        """Explicit operator/reference + fresh CLEAR poll -> armed snapshot.
+
+        now is monotonic seconds (None uses caller clock). Polling may exercise
+        the policy's authorized overcurrent CH3 OFF/readback, never ON. Arm is
+        not automatic reset, connection or RF enable; stopped gates refuse.
+        실장비에서는 사용자 운전승인·session policy 검증을 먼저 완료해야 함.
+        """
         text(operator, 'operator'); text(approval_reference, 'operation approval reference')
         with self._exclusive():
             if self._closed or self._halt.is_set() or self._reason is not None:
@@ -135,7 +142,12 @@ class ProtectionGate:
             return state
 
     def check(self, *, stage, drive_id, acquisition_id=None):
-        """Immutable public ILC boundary decision, sharing the SG/poll latch."""
+        """Immutable public ILC boundary decision, sharing the SG/poll latch.
+
+        IDs only, no mutable IQ enters. Returns GateDecision, not permission to
+        skip the SG's final permit. A fresh poll uses seconds/A policy limits;
+        UNKNOWN/stale/stop/unconfirmed OFF fails closed before learning/TX.
+        """
         if stage not in ('pre_transmit', 'post_measurement', 'pre_update'):
             raise ValueError('Unknown protection boundary')
         text(drive_id, 'drive_id')

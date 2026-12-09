@@ -77,6 +77,14 @@ class SessionSG:
         return [] if self.__port is None else self.__port.trace
 
     def setup(self, drive, request, *, gate, wv_path, expected_wv_sha256, now=None):
+        """Explicit approved session upload/configure while RF is confirmed OFF.
+
+        drive digital_envelope IQ(N,) must EXACTLY equal decoded WV, including
+        quantization; request gives Hz/dBm/dB limits and calibration evidence.
+        Caller-owned armed production gate/session/identity are mandatory.
+        Returns audit/readback; writes instrument waveform/settings, no RF ON.
+        원 WV hash/한도/교정을 검사하며 session 연결/arm은 대신 하지 않습니다.
+        """
         if not self.__lock.acquire(blocking=False):
             raise RuntimeError('Concurrent/reentrant SG entry')
         try:
@@ -157,6 +165,12 @@ class SessionSG:
         return rb
 
     def transmit(self, drive, *, now=None):
+        """Explicit continuous physical RF enable, NOT sample-synchronous trigger.
+
+        Exact setup drive hash, current settings/identity and final production
+        gate permit must pass. Returns actual-enable count/readback. Errors
+        latch; no retries/rearm. Caller must explicitly close to confirm RF OFF.
+        """
         if not self.__lock.acquire(blocking=False):
             raise RuntimeError('Concurrent/reentrant SG entry')
         try:
@@ -282,6 +296,14 @@ class SessionSA:
             raise ValueError('SA device error')
 
     def acquire(self, sg, path, *, now=None):
+        """Acquire real receiver-native complex IQ, dump exclusive BIN and read back.
+
+        Approved SessionSG/current capture epoch + armed shared gate required.
+        count/rate Hz are SARequest, format REAL32 little IQP was evidenced at
+        construction. Returns record/dump/identities/timing; no calibration,
+        alignment or PA metrics. 기준면 SA-input, units receiver_native_IQ이며
+        이를 digital drive/teacher로 재표시하지 마세요. Existing path is refused.
+        """
         if not self.__lock.acquire(blocking=False):
             raise RuntimeError('Concurrent/reentrant SA entry')
         try:

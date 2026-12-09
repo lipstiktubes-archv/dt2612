@@ -101,6 +101,12 @@ def _write_bytes(record,path,data,limits):
 
 
 def read_bin(path,*,fmt,expected_samples,sample_rate_hz,limits=IOLimits()):
+    """BIN bytes -> owned complex128 Waveform(N,), with explicit Hz clock.
+
+    입력 component dtype/endian/IQ 순서/표본수는 fmt와 count로 지정합니다.
+    단위·기준면은 caller가 부여하며 RF scaling/정규화/resampling은 없습니다.
+    정확한 byte count와 전후 SHA256을 검사하고 원 파일은 수정하지 않습니다.
+    """
     _limit(limits);_sample_count(expected_samples,limits);positive(sample_rate_hz,'sample_rate_hz')
     if not isinstance(fmt,BinFormat):raise ValueError('Explicit BinFormat required')
     size=_source_size(path,limits)
@@ -117,6 +123,12 @@ def read_bin(path,*,fmt,expected_samples,sample_rate_hz,limits=IOLimits()):
 
 
 def write_bin(record,path,*,fmt,limits=IOLimits()):
+    """Waveform(N,) -> exclusive new BIN plus format/rate/hash audit dict.
+
+    Hz clock is sidecar/audit only (BIN has no header); caller must preserve it.
+    float32 selection quantizes components; no clipping or RF scaling occurs.
+    원본/기존 목적지 덮어쓰기는 거부하며 부모 디렉터리는 먼저 생성해야 합니다.
+    """
     path=_destination(record,path);_limit(limits);_sample_count(record.iq.size,limits)
     if not isinstance(fmt,BinFormat):raise ValueError('Explicit BinFormat required')
     if record.iq.size*2*fmt.numpy_dtype.itemsize>limits.max_file_bytes:raise ValueError('BIN output size limit exceeded')
@@ -154,6 +166,12 @@ def _level(value):
 
 
 def read_wv(path,*,limits=IOLimits(),expected_sha256=None):
+    """Supported SMU-WV signed16 subset -> Waveform complex128(N,), header Hz.
+
+    optional expected_sha256 binds the exact source version. LEVEL OFFS is
+    metadata, not permission to infer RF power/scaling. 지원하지 않는 header/
+    encrypted variant는 거부하며 단위/역할은 caller가 별도 지정합니다. 읽기 전용.
+    """
     raw=_bytes(path,limits);digest=_sha(raw);_expected_sha(digest,expected_sha256)
     position=0;tags={};allowed={'TYPE','SAMPLES','CLOCK','LEVEL OFFS'}
     while True:
@@ -271,6 +289,12 @@ def _orientation(shape,selection,limits):
 
 
 def read_mat(path,*,selection,limits=IOLimits()):
+    """Selected MAT v5 variable(s) -> complex Waveform(N,) and explicit Hz clock.
+
+    MatSelection fixes row/column orientation, complex or I/Q names, and rate
+    variable/constant. 변수/shape/rate를 추측하지 않으며 v7.3/HDF5는 미지원.
+    Preserves numeric amplitude (no normalization/clipping); reads only.
+    """
     if not isinstance(selection,MatSelection):raise ValueError('Explicit MatSelection required')
     raw=_bytes(path,limits)
     if raw.startswith(b'MATLAB 7.3') or any(raw[k:k+8]==b'\x89HDF\r\n\x1a\n' for k in (0,512,1024,2048)):

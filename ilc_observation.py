@@ -62,6 +62,15 @@ class FrozenObservationAdapter:
         return hashlib.sha256(json.dumps(asdict(self.plan),sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 
     def apply(self, target, drive, acquisition, *, required_interval=None):
+        """Raw TX target/drive + RawAcquisition -> CorrectedObservation, no fit.
+
+        IQ is complex(N,), clocks Hz; acquisition origin and returned interval
+        are ORIGINAL TX sample coordinates, not seconds or cropped-array rows.
+        Frozen plan converts receiver units/plane to reference units/plane.
+        65-tap context is excluded, never padded. required_interval forbids
+        shrinking first-observation support. audit preserves the exact mask.
+        원 raw/plan을 수정하거나 test-error 기반 gain/delay를 재추정하지 않음.
+        """
         if not isinstance(acquisition, RawAcquisition):
             raise ValueError('Typed RawAcquisition with explicit origin required')
         raw=acquisition.record

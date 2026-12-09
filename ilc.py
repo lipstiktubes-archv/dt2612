@@ -120,6 +120,14 @@ def run_ilc(*, target, initial_drive, measure, update, config, limits,
     Iteration/count/cost exhaustion and convergence do not. Re-entry with a
     tripped latch records a blocked run and calls neither callback. No clipping.
     History streams to output_dir; selected_drive is None without valid capture.
+    With observation_adapter, measure returns RawAcquisition(raw IQRecord,
+    integer TX-clock origin). update receives the corrected common-valid x/u/y
+    complex arrays in one unit/reference plane; return only next valid IQ.
+    Engine scatters into original TX indices, preserving drive outside mask.
+    config rates are Hz, tolerance_mse is squared recorded amplitude, time is
+    seconds, observation_cost is caller currency. output_dir must be NEW.
+    보호 gate는 pre_transmit/post_measurement/pre_update에서 검사하며 실패 시
+    학습/다음 callback을 차단합니다. best_observed는 수렴 teacher와 동의어 아님.
     """
     journal = Journal(output_dir)
     # IQRecord's owned numpy buffer can be made writable again. Never rely on

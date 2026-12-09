@@ -519,7 +519,14 @@ def resolve_saved_archives(directory,*,relocation_manifest=None):
 
 
 def load_run(directory,*,relocation_manifest=None):
-    """Read exact archived settings, IQ bins/metadata and non-pickle models."""
+    """Read exact archived settings, IQ bins/metadata and non-pickle models.
+
+    반환: (summary dict, Settings, tuple[ReferencePair], ID->Candidate dict).
+    IQ retains original dtype, sample-index origin, Hz clock, units and planes;
+    source file hashes and grouped split/native companion contracts are checked.
+    This performs disk reads only: no fit, ILC, transport, arm or RF side effect.
+    An enclosing delivery manifest must match the current declared snapshot.
+    """
     directory=Path(directory)
     archive_paths=resolve_saved_archives(directory,relocation_manifest=relocation_manifest)
     summary=mas._decode(json.loads((directory/'comparison.json').read_text()))

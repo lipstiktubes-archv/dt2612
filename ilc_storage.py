@@ -64,6 +64,13 @@ class Journal:
 
 
 def load_record(path):
+    """JSON metadata + local explicit-format BIN -> owned IQRecord(N,).
+
+    Hz clock, units/reference plane, role, corresponding drive and original
+    valid interval come from metadata, never filename inference. JSON paths
+    cannot point to an external BIN. Read-only: no normalization/alignment,
+    teacher eligibility inference, transport or existing-record modification.
+    """
     path = Path(path)
     metadata = json.loads(path.read_text())
     fmt = BinFormat(**metadata.pop('bin_format'))
