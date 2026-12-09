@@ -1,0 +1,32 @@
+{
+  "record_id": "fractional-acquisition-1-ilc-0c7d91d270f84d26a015373cf35b4a57-drive-1-aligned-drive",
+  "role": "drive",
+  "provenance": "mock",
+  "waveform_id": "synthetic-carrier-w0",
+  "capture_group_id": "capture-0",
+  "operating_point_id": "synthetic-only",
+  "sample_rate_hz": 1000000.0,
+  "units": "digital-arbitrary",
+  "reference_plane": "digital-reference",
+  "valid_start": 0,
+  "valid_stop": 416,
+  "alignment_rule_id": "fixed-fractional-complex-v2:PA-bypass-fixed-path",
+  "alignment_basis": "calibration",
+  "delay_samples": 0,
+  "phase_rad": 0,
+  "applied_gain": 1,
+  "target_linear_gain": 1,
+  "normalization_history": [],
+  "source_path": "injected-update:MOCK-FIXED-ERROR:u_next=u+1.0*(x-y);PA=(0.8+0.1j)",
+  "source_format": "in-memory-complex-IQ",
+  "trigger_or_time": "iteration-1",
+  "corresponding_drive_id": null,
+  "ilc_trajectory_id": "ilc-0c7d91d270f84d26a015373cf35b4a57",
+  "bin_file": "aligned-000013.bin",
+  "samples": 416,
+  "bin_format": {
+    "dtype": "float64",
+    "endian": "little",
+    "interleave": "IQ"
+  }
+}

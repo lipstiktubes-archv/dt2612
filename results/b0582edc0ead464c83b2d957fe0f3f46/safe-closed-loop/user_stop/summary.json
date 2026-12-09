@@ -1,0 +1,23 @@
+{
+  "trajectory_id": "ilc-bf3d70bfd4e9421e9bb01260329338df",
+  "status": "stopped",
+  "reason": "stop requested at post_measurement",
+  "mode": "mock",
+  "measured": false,
+  "selected_drive": null,
+  "selection": "best_observed",
+  "best_observed_drive": null,
+  "last_observed_drive": null,
+  "unobserved_candidate_id": "ilc-bf3d70bfd4e9421e9bb01260329338df-drive-0",
+  "last_update_raw": null,
+  "alignment": null,
+  "convergence_interval": null,
+  "measurement_attempts": 1,
+  "completed_observations": 1,
+  "accepted_observations": 0,
+  "observation_cost_spent": 1.0,
+  "elapsed_seconds": 0.031021642993437126,
+  "latch_tripped": true,
+  "latch_reason": "stop requested at post_measurement",
+  "teacher_status": "synthetic mock only; not a measured PA teacher"
+}

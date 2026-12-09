@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.150" timestamp="2026-12-09T00:23:40.385745+00:00" hostname="ubuntu-4gb-hell1-6"><testcase classname="tests.test_n6750c_designation" name="test_literal_n6750c_session_policy_is_not_rewritten" time="0.011"><failure message="ValueError: Device IDs/model labels must preserve original configuration">def test_literal_n6750c_session_policy_is_not_rewritten():
+        p = session_policy()
+&gt;       p.validate()
+
+tests/test_n6750c_designation.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PowerPolicy(devices=(Device(config_id='E3631A-Driver', model_label='E3631A', identity='Keysight Technologies,E3631A,E3...trol', model_confirmation='User designated literal N6750C CH3; protocol verification is separate', transport='session')
+
+    def validate(self):
+        if self.transport not in ('mock', 'session'):
+            raise ValueError('Explicit mock or session transport required')
+        expected = {'E3631A-Driver': 'E3631A', 'E3631A-Peaking': 'E3631A',
+                    'E3632A-25V': 'E3632A', 'E3632A-20V': 'E3632A', 'N6750C': 'N6750C'}
+        if self.transport == 'session':
+            # Preserve the user's config ID, but never silently normalize its model.
+            expected['N6750C'] = 'N6705C'
+        if (not isinstance(self.devices, tuple) or len(self.devices) != 5 or
+            not all(isinstance(d, Device) for d in self.devices)):
+            raise ValueError('All five explicit device configurations required')
+        if {d.config_id: d.model_label for d in self.devices} != expected:
+&gt;           raise ValueError('Device IDs/model labels must preserve original configuration')
+E           ValueError: Device IDs/model labels must preserve original configuration
+
+power_monitor.py:68: ValueError</failure></testcase><testcase classname="tests.test_n6750c_designation" name="test_other_model_is_not_an_actuator_alias" time="0.001"><failure message="Failed: DID NOT RAISE ValueError">def test_other_model_is_not_an_actuator_alias():
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_n6750c_designation.py:23: Failed</failure></testcase></testsuite></testsuites>

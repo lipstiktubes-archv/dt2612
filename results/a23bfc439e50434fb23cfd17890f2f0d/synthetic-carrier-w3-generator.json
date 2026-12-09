@@ -1,0 +1,47 @@
+{
+  "original_metadata": {
+    "record_id": "synthetic-carrier-w3-target",
+    "role": "target",
+    "provenance": "mock",
+    "waveform_id": "synthetic-carrier-w3",
+    "capture_group_id": "capture-3",
+    "operating_point_id": "synthetic-only",
+    "sample_rate_hz": 1000000.0,
+    "units": "digital-arbitrary",
+    "reference_plane": "digital-reference",
+    "valid_start": 0,
+    "valid_stop": 512,
+    "alignment_rule_id": "identity-v1",
+    "alignment_basis": "none",
+    "delay_samples": 0,
+    "phase_rad": 0,
+    "applied_gain": 1,
+    "target_linear_gain": 1,
+    "normalization_history": [
+      "independent analytic multitone on captured n only"
+    ],
+    "source_path": "generated:synthetic-carrier-w3:x",
+    "source_format": "complex128",
+    "trigger_or_time": "synthetic",
+    "corresponding_drive_id": null,
+    "ilc_trajectory_id": "synthetic-bundle-3"
+  },
+  "raw_sha256": "c29ce14e8a89c40678f5012071040689735f1a916a554dd882b6fbd33cbafd3d",
+  "adapter": {
+    "adapter": "validated-observed-mock-ILC-to-supported-synthetic-teacher-v1",
+    "supported_teacher_kind": "synthetic_teacher",
+    "teacher_origin": "actual_selected_accepted_mock_ILC_drive",
+    "not_recorded_measured_ilc": true,
+    "provenance": "mock",
+    "measured": false,
+    "selected_drive_id": "ilc-e97103b345c242c9bbc9e5122edcf4df-drive-10",
+    "selected_observation_id": "toy-observation-43-ilc-e97103b345c242c9bbc9e5122edcf4df-drive-10",
+    "trajectory_id": "ilc-e97103b345c242c9bbc9e5122edcf4df",
+    "source_path": "injected-update:MOCK-LINEAR-ONLY:u_next=u+1.0*(x-y);g=(0.8+0.1j)",
+    "raw_target_sha256": "c29ce14e8a89c40678f5012071040689735f1a916a554dd882b6fbd33cbafd3d",
+    "teacher_drive_sha256": "961eaa82ef32170e892be5f4cd393a554644c1c3f703ababd8932cb14d3c6e56",
+    "journal": "/home/orca/projects/dpd-comparison/artifacts/comparison/runs/2a613271c8c74382a946adb599197238/ilc/synthetic-carrier-w3/events.jsonl",
+    "accepted_observations": 11
+  },
+  "partition": "test"
+}

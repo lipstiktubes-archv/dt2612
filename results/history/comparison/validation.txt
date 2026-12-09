@@ -1,0 +1,34 @@
+Actual terminal results, copied from this worker's execution output (not a rerun).
+
+Initial fresh IPC notebook attempt:
+  .venv/bin/python execute_comparison_notebook.py
+  exit_code: 1
+  AttributeError: 'MockILCTeacher' object has no attribute 'reference_drive'
+  Stage: common_indices during evaluation, after original ILC/family fit/archives.
+  Preserved checkpoint: artifacts/comparison/runs/2a613271c8c74382a946adb599197238
+
+Corrected caller and explicit validated recovery:
+  .venv/bin/python execute_comparison_notebook.py --resume-from artifacts/comparison/runs/2a613271c8c74382a946adb599197238
+  exit_code: 0
+  Fresh IPC kernel verified; 3 code cells: /home/orca/projects/dpd-comparison/artifacts/comparison/comparison.executed.ipynb
+  registry_model_count: 10
+  successful_model_count: 10
+  total_ilc_attempts: 88 (original actual journals; ILC not repeated)
+  fresh_evaluation_calls: 22
+  callbacks_total: 110
+  result: artifacts/comparison/runs/a23bfc439e50434fb23cfd17890f2f0d/comparison.json
+
+Final targeted tests, one invocation:
+  .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_comparison.py
+  ..................                                                       [100%]
+  18 passed in 2.35s
+  exit_code: 0
+  Uses saved default OFF evidence; ON trains/checks only ii/v candidate adapters.
+
+Read-only checksum verification of untouched existing phase deliverables:
+  sha256sum -c artifacts/phase-models/SHA256SUMS
+  sha256sum -c artifacts/phase-residual/SHA256SUMS
+  Every listed entry: OK; terminal exit_code: 0.
+
+No existing full suite, prior Notebook rerun, additional worker, installation,
+network, git, RF, equipment or power command was executed for this task.

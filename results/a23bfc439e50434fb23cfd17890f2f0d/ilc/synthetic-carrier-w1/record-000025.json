@@ -1,0 +1,32 @@
+{
+  "record_id": "toy-observation-18-ilc-63a563a44f194cd9986c92fc9c194afa-drive-7",
+  "role": "observed_pa_output",
+  "provenance": "mock",
+  "waveform_id": "synthetic-carrier-w1",
+  "capture_group_id": "capture-1",
+  "operating_point_id": "synthetic-only",
+  "sample_rate_hz": 1000000.0,
+  "units": "digital-arbitrary",
+  "reference_plane": "digital-reference",
+  "valid_start": 0,
+  "valid_stop": 512,
+  "alignment_rule_id": "identity-v1",
+  "alignment_basis": "none",
+  "delay_samples": 0,
+  "phase_rad": 0,
+  "applied_gain": 1,
+  "target_linear_gain": 1,
+  "normalization_history": [],
+  "source_path": "synthetic-linear-toy:g=(0.8+0.1j);purpose=ILC_iteration",
+  "source_format": "fresh callback complex128",
+  "trigger_or_time": "toy-call-18",
+  "corresponding_drive_id": "ilc-63a563a44f194cd9986c92fc9c194afa-drive-7",
+  "ilc_trajectory_id": "ilc-63a563a44f194cd9986c92fc9c194afa",
+  "bin_file": "record-000025.bin",
+  "samples": 512,
+  "bin_format": {
+    "dtype": "float64",
+    "endian": "little",
+    "interleave": "IQ"
+  }
+}

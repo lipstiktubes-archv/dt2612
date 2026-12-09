@@ -1,0 +1,32 @@
+Native completed-run relocation fix: actual terminal commands/results.
+
+Scope: production comparison.resolve_saved_archives and load_run, plus helper's
+same resolver for its archive hash read; no model/phase/ILC/alignment math change.
+Original comparison JSON/model/IQ/ILC/workflow/table bytes are not edited.
+
+Final targeted regression + existing loader contact, one invocation:
+  .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_comparison.py -k 'relocation or all_models_actual_fit_apply_same_common_rows_and_counts'
+  ...............                                                          [100%]
+  15 passed, 19 deselected in 4.16s
+  exit_code: 0
+
+Checks: original-location default OFF, native explicit/auto manifest load,
+unchanged returned provenance/original JSON, actual all-model saved-row output,
+external/traversal/dot path rejection, undeclared model/companion rejection,
+missing file/hash mismatch rejection, file/parent symlink rejection, missing
+manifest rejection without original-host fallback, invalid manifest hash/path.
+Negative mutations touch pytest-owned copies only, not saved source evidence.
+
+Package build/portable proof command:
+  .venv/bin/python package_offline.py
+This creates a NEW dist/native-portable package, preserving the original v1
+ZIP/SHA/report and verifies original success evidence bytes against that ZIP.
+The extracted NEW source runs its actual native load_run and teacher-free
+candidate.apply for all i..x across both saved test records (20 applications),
+with original project data opens forbidden; no model path monkeypatch is used.
+Results/counts/size/SHA/native pass are in the NEW package-report.json and
+portable-readback.json; they are machine output, not copied prior success.
+
+Additional fit/ILC/TX/full Notebook/performance-learning sweeps: none.
+Native inference/readback is not a new PA observation or performance sweep.
+No installation, git, network, new worker, RF, real equipment or power transport.

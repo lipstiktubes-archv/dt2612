@@ -1,0 +1,32 @@
+{
+  "record_id": "ilc-deb7f7fc8cc34ea99a4f97f11f9d668e-drive-4",
+  "role": "drive",
+  "provenance": "mock",
+  "waveform_id": "synthetic-carrier-w6",
+  "capture_group_id": "capture-6",
+  "operating_point_id": "synthetic-only",
+  "sample_rate_hz": 1000000.0,
+  "units": "digital-arbitrary",
+  "reference_plane": "digital-reference",
+  "valid_start": 0,
+  "valid_stop": 512,
+  "alignment_rule_id": "identity-v1",
+  "alignment_basis": "none",
+  "delay_samples": 0,
+  "phase_rad": 0,
+  "applied_gain": 1,
+  "target_linear_gain": 1,
+  "normalization_history": [],
+  "source_path": "injected-update:MOCK-FIXED-ERROR:u_next=u+1.0*(x-y);PA=(0.8+0.1j)",
+  "source_format": "in-memory-complex-IQ",
+  "trigger_or_time": "iteration-4",
+  "corresponding_drive_id": null,
+  "ilc_trajectory_id": "ilc-deb7f7fc8cc34ea99a4f97f11f9d668e",
+  "bin_file": "record-000027.bin",
+  "samples": 512,
+  "bin_format": {
+    "dtype": "float64",
+    "endian": "little",
+    "interleave": "IQ"
+  }
+}

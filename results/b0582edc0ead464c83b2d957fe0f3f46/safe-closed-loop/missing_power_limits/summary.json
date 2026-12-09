@@ -1,0 +1,23 @@
+{
+  "trajectory_id": "ilc-236cb43f2bcb45fabba4a7cd3589e151",
+  "status": "protection_blocked",
+  "reason": "Missing explicit RF limits: max_pa_peak_dbm must be finite",
+  "mode": "mock",
+  "measured": false,
+  "selected_drive": null,
+  "selection": "best_observed",
+  "best_observed_drive": null,
+  "last_observed_drive": null,
+  "unobserved_candidate_id": "ilc-236cb43f2bcb45fabba4a7cd3589e151-drive-0",
+  "last_update_raw": null,
+  "alignment": null,
+  "convergence_interval": null,
+  "measurement_attempts": 0,
+  "completed_observations": 0,
+  "accepted_observations": 0,
+  "observation_cost_spent": 0.0,
+  "elapsed_seconds": 0.026682892988901585,
+  "latch_tripped": true,
+  "latch_reason": "Missing explicit RF limits: max_pa_peak_dbm must be finite",
+  "teacher_status": "synthetic mock only; not a measured PA teacher"
+}

@@ -1,0 +1,23 @@
+{
+  "trajectory_id": "ilc-081b9f9b04c440dd860054c3e93a7835",
+  "status": "protection_blocked",
+  "reason": "E3631A-Driver: identity/communication failure",
+  "mode": "mock",
+  "measured": false,
+  "selected_drive": null,
+  "selection": "best_observed",
+  "best_observed_drive": null,
+  "last_observed_drive": null,
+  "unobserved_candidate_id": "ilc-081b9f9b04c440dd860054c3e93a7835-drive-0",
+  "last_update_raw": null,
+  "alignment": null,
+  "convergence_interval": null,
+  "measurement_attempts": 1,
+  "completed_observations": 1,
+  "accepted_observations": 0,
+  "observation_cost_spent": 1.0,
+  "elapsed_seconds": 0.038640272003249265,
+  "latch_tripped": true,
+  "latch_reason": "E3631A-Driver: identity/communication failure",
+  "teacher_status": "synthetic mock only; not a measured PA teacher"
+}

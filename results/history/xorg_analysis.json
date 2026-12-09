@@ -1,0 +1,163 @@
+{
+  "scope": "this xorg.wv only; offline digital analysis; no Model A input test or ILC generation",
+  "source": "/home/openclaw/.config/orca/agent-session-attachments/d00621d9-8fc9-4ea7-b258-63fe5228c6b5/xorg.wv",
+  "bytes": 7864414,
+  "sha256": "0231c483b5469c2f77b3ef8807fc31a284a040c563970a59cb7f194a27601c44",
+  "header": {
+    "TYPE": "SMU-WV,0",
+    "SAMPLES": "1966080",
+    "CLOCK": "1966080000",
+    "LEVEL OFFS": "8.13,0.0000"
+  },
+  "layout": {
+    "declared_waveform_length": 7864321,
+    "payload_start": 93,
+    "payload_stop_exclusive": 7864413,
+    "payload_bytes": 7864320,
+    "closing_brace_offset": 7864413,
+    "trailing_bytes": 0
+  },
+  "format_basis": {
+    "reference_url": "https://scdn.rohde-schwarz.com/ur/pws/dl_downloads/pdm/cl_manuals/user_manual/1176_8839_01/VSE_UserManual_en_19.pdf",
+    "direct_manual_verification": "unavailable: supplied URL returned HTTP 404; alternate paths returned HTML, not PDF",
+    "basis": "task-supplied prior search: alternating I/Q signed16 little-endian; WAVEFORM length includes #; CLOCK in Hz; consistent with sample byte count and tags",
+    "limitation": "No independently verified manual quotation/page; not a general WV conformance claim"
+  },
+  "sample_count": 1966080,
+  "sample_rate_Hz": 1966080000.0,
+  "duration_s": 0.001,
+  "digital": {
+    "units": "signed16 counts; complex full scale for dBFS is amplitude 32768; no RF scaling",
+    "peak_complex_counts": 32766.51076938159,
+    "rms_complex_counts": 12848.712551387156,
+    "peak_dBFS": -0.0003947627791063688,
+    "rms_dBFS": -8.131806433536848,
+    "PAPR_dB": 8.131411670757743,
+    "dc_I_counts": 0.0033548990885416668,
+    "dc_Q_counts": 0.0007080078125,
+    "dc_magnitude_counts": 0.003428793221653756,
+    "dc_power_relative_to_total_dB": -131.47436636273184,
+    "I_min_max": [
+      -31952,
+      31983
+    ],
+    "Q_min_max": [
+      -31906,
+      31991
+    ],
+    "rail_counts": {
+      "I": {
+        "negative_32768": 0,
+        "positive_32767": 0
+      },
+      "Q": {
+        "negative_32768": 0,
+        "positive_32767": 0
+      }
+    },
+    "LEVEL_OFFS_applied": false
+  },
+  "welch": {
+    "nfft": 32768,
+    "overlap_samples": 16384,
+    "window": "numpy symmetric Hann",
+    "detrend": false,
+    "segments": 119,
+    "bin_Hz": 60000.0,
+    "PSD_units": "dBFS/Hz, complex two-sided",
+    "full_record_used": true,
+    "integrated_power_FS2": 0.1537705532009652,
+    "obw99": {
+      "method": "equal tails 0.5% and 99.5%, enclosing whole bins",
+      "low_MHz": -198.21,
+      "high_MHz": 198.21,
+      "width_MHz": 396.42
+    },
+    "energy_blocks": [
+      {
+        "threshold_dB_below_smoothed_peak": -10,
+        "blocks": [
+          {
+            "low_MHz": -201.57,
+            "high_MHz": -98.43,
+            "width_MHz": 103.14,
+            "energy_fraction": 0.5000275566404828
+          },
+          {
+            "low_MHz": 98.43,
+            "high_MHz": 201.51,
+            "width_MHz": 103.08,
+            "energy_fraction": 0.49997220879526794
+          }
+        ],
+        "gaps_MHz": [
+          196.86
+        ]
+      },
+      {
+        "threshold_dB_below_smoothed_peak": -20,
+        "blocks": [
+          {
+            "low_MHz": -202.11,
+            "high_MHz": -97.89,
+            "width_MHz": 104.22,
+            "energy_fraction": 0.5000275570991256
+          },
+          {
+            "low_MHz": 97.89,
+            "high_MHz": 202.11,
+            "width_MHz": 104.22,
+            "energy_fraction": 0.4999722092916502
+          }
+        ],
+        "gaps_MHz": [
+          195.78
+        ]
+      },
+      {
+        "threshold_dB_below_smoothed_peak": -30,
+        "blocks": [
+          {
+            "low_MHz": -202.23,
+            "high_MHz": -97.83,
+            "width_MHz": 104.4,
+            "energy_fraction": 0.500027557133671
+          },
+          {
+            "low_MHz": 97.77,
+            "high_MHz": 202.17,
+            "width_MHz": 104.4,
+            "energy_fraction": 0.4999722093264179
+          }
+        ],
+        "gaps_MHz": [
+          195.6
+        ]
+      }
+    ],
+    "block_smoothing_bins": 101,
+    "negative_positive_half_band_summaries": [
+      {
+        "centroid_MHz": -150.04423518184635,
+        "equal_tail_99_low_MHz": -198.69,
+        "equal_tail_99_high_MHz": -101.31,
+        "equal_tail_99_width_MHz": 97.38
+      },
+      {
+        "centroid_MHz": 149.94818722112177,
+        "equal_tail_99_low_MHz": 101.31,
+        "equal_tail_99_high_MHz": 198.63,
+        "equal_tail_99_width_MHz": 97.32
+      }
+    ],
+    "energy_centroid_spacing_MHz": 299.99242240296815,
+    "power_fraction_within_centered_400MHz": 0.9999997740711434
+  },
+  "bandwidth_verdict_ko": "약 -200~-100 및 +100~+200 MHz의 두 에너지 블록으로 외곽 span 약 400 MHz와 부합한다. 그러나 중앙 약 200 MHz가 비어 있어 연속 점유 400 MHz 또는 200 MHz CC 두 개와는 부합하지 않는다. 비연속 두 블록 구조가 보일 뿐 실제 2CC 구성은 메타데이터 없이 확정할 수 없다.",
+  "interpretation_limits": [
+    "Spectral energy blocks are not proof of actual component carrier count or modulation.",
+    "Spectrum alone cannot identify original x versus predistorted or ILC drive.",
+    "x is the target output; u_ILC is the converged corrected drive and Model A teacher; these are not interchangeable.",
+    "LEVEL OFFS metadata is retained but not converted to RF scaling."
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "archive": "/home/orca/projects/dpd-comparison/dist/n6705c-correction-r1/dpd-comparison-n6705c-correction-r1.zip",
+  "sha256": "7e63af56d2b19994bf45f2361bf14eb33eac623cf2038f5917accc907a2fc46a",
+  "archive_entries": 2889,
+  "manifest_payload_entries": 2888,
+  "compressed_bytes": 12259770,
+  "uncompressed_bytes": 20192536,
+  "testzip": "OK",
+  "all_payload_SHA256": "verified",
+  "previous_archives": [
+    {
+      "path": "dist/dpd-comparison-offline.zip",
+      "sha256": "d532d01b073c18faf2a239a65171955de384141c24a9f9b85fedfc64e57853e2",
+      "status": "preserved intermediate"
+    },
+    {
+      "path": "dist/native-portable/dpd-comparison-offline.zip",
+      "sha256": "eeddb9d242ee24f552b78d2e51cea422d5f830c43a8cc1cc8d2ed4ad7d867a1a",
+      "status": "preserved intermediate"
+    },
+    {
+      "path": "dist/fractional-final/dpd-comparison-fractional-final.zip",
+      "sha256": "1a51d8fc8e8d620fd03b33148e6b4c77163beeda17183537bd67fdaa53907284",
+      "status": "preserved intermediate"
+    },
+    {
+      "path": "dist/n6750c-correction-r1/dpd-comparison-n6750c-correction-r1.zip",
+      "sha256": "899235c6de36c691a6d583360d28adcc48453983f71b07583cbe214fb1405b0c",
+      "status": "preserved intermediate"
+    }
+  ],
+  "portable": {
+    "status": "verified",
+    "output": "/home/orca/projects/dpd-comparison/dist/n6705c-correction-r1/portable-readback/artifacts/comparison/runs/b0582edc0ead464c83b2d957fe0f3f46",
+    "plan_sha256": "193cf2011a2787099cb0172a66d77c16e3e0d4bf11cf21fbe2648dcddad9f7ab",
+    "actual_ilc_attempts": 48,
+    "fresh_evaluation_captures": 22,
+    "scored_evaluation_captures": 20,
+    "unsupported_band_model": "x",
+    "callback_ledger_count": 70,
+    "decoded_ilc_record_bins": 264,
+    "model_states_loaded": 10,
+    "safe_scenarios": 11,
+    "previous_intermediate": {
+      "path": "/home/orca/projects/dpd-comparison/dist/n6705c-correction-r1/portable-readback/artifacts/comparison/runs/a23bfc439e50434fb23cfd17890f2f0d/comparison.json",
+      "sha256": "39e6abb61ba3b8d3572c9d81cbbca3aa0816764493d0af38a069f619f5e722b6",
+      "status": "unchanged intermediate identity evidence, NOT new fractional run"
+    },
+    "no_fits_or_measurements_in_readback": true,
+    "manifest_payload_entries": 2888,
+    "native_candidate_apply_calls": 20,
+    "native_common_predictions_exact": true,
+    "no_original_evidence_access": true,
+    "additional_fit_ILC_SG_notebook_calls": 0,
+    "executed_notebook_code_cells": 4,
+    "all_payload_SHA256_verified": true,
+    "evidence_scope": {
+      "prior_fractional_ILC_and_fit": "Saved pre-correction ILC48/10 fit-apply/native states; not rerun",
+      "prior_protection_100_and_safe_11": "Historical pre-correction software/mock evidence; not rerun or relabelled as current bench verification",
+      "prior_N6750C_red_green": "Superseded semantic-contract fixtures: red2/green20, preserved unchanged; NOT N6705C SCPI evidence",
+      "correction": "User corrected literal model to N6705C CH3; existing RestrictedSession SCPI connected directly",
+      "correction_targeted": "Current fake-session tests: 67 passed/22 deselected; no ILC learning, fits, Notebook or real hardware",
+      "correction_payload": [
+        "power_monitor.py",
+        "hardware_sessions.py",
+        "n6750c_session.py",
+        "tests/test_protection_sessions.py",
+        "tests/test_n6750c_designation.py",
+        "N6750C_CORRECTION.ko.md",
+        "DELIVERY.ko.md",
+        "FRACTIONAL_ILC_REPORT.ko.md",
+        "README.md",
+        "INSTRUMENT_REPORT.ko.md",
+        "PROTECTION_SESSION_REPORT.ko.md",
+        "artifacts/n6750c-designation-red.xml",
+        "artifacts/n6750c-designation-green.xml",
+        "artifacts/n6750c-designation-trace.json",
+        "N6705C_CORRECTION.ko.md",
+        "tests/test_n6705c_correction.py",
+        "tests/test_power_monitor.py",
+        "artifacts/comparison/mock_workflow.py",
+        "artifacts/n6705c-correction-targeted.xml",
+        "artifacts/n6705c-correction-trace.json"
+      ],
+      "native_wire_protocol_backend_provided": true,
+      "command_evidence": "Existing RestrictedSession and read-only dpdtest0/site2.py:340-349,386-396; psu_panel.py:2624-2634,2679-2682",
+      "official_programming_manual_retrieved_this_revision": false,
+      "physical_equipment_verified": false,
+      "operational_ready_claim": false,
+      "packaging_execution": "Manifest/hash/ZIP integrity and relocated native saved-state read/apply only"
+    },
+    "fractional_ILC_integrated": true,
+    "formal_PA_evaluated_models": 9,
+    "formal_PA_unevaluated_model": "x: unsupported_band",
+    "real_hardware_connected": false
+  },
+  "evidence_scope": {
+    "prior_fractional_ILC_and_fit": "Saved pre-correction ILC48/10 fit-apply/native states; not rerun",
+    "prior_protection_100_and_safe_11": "Historical pre-correction software/mock evidence; not rerun or relabelled as current bench verification",
+    "prior_N6750C_red_green": "Superseded semantic-contract fixtures: red2/green20, preserved unchanged; NOT N6705C SCPI evidence",
+    "correction": "User corrected literal model to N6705C CH3; existing RestrictedSession SCPI connected directly",
+    "correction_targeted": "Current fake-session tests: 67 passed/22 deselected; no ILC learning, fits, Notebook or real hardware",
+    "correction_payload": [
+      "power_monitor.py",
+      "hardware_sessions.py",
+      "n6750c_session.py",
+      "tests/test_protection_sessions.py",
+      "tests/test_n6750c_designation.py",
+      "N6750C_CORRECTION.ko.md",
+      "DELIVERY.ko.md",
+      "FRACTIONAL_ILC_REPORT.ko.md",
+      "README.md",
+      "INSTRUMENT_REPORT.ko.md",
+      "PROTECTION_SESSION_REPORT.ko.md",
+      "artifacts/n6750c-designation-red.xml",
+      "artifacts/n6750c-designation-green.xml",
+      "artifacts/n6750c-designation-trace.json",
+      "N6705C_CORRECTION.ko.md",
+      "tests/test_n6705c_correction.py",
+      "tests/test_power_monitor.py",
+      "artifacts/comparison/mock_workflow.py",
+      "artifacts/n6705c-correction-targeted.xml",
+      "artifacts/n6705c-correction-trace.json"
+    ],
+    "native_wire_protocol_backend_provided": true,
+    "command_evidence": "Existing RestrictedSession and read-only dpdtest0/site2.py:340-349,386-396; psu_panel.py:2624-2634,2679-2682",
+    "official_programming_manual_retrieved_this_revision": false,
+    "physical_equipment_verified": false,
+    "operational_ready_claim": false,
+    "packaging_execution": "Manifest/hash/ZIP integrity and relocated native saved-state read/apply only"
+  }
+}

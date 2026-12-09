@@ -1,0 +1,21 @@
+{
+  "trajectory_id": "ilc-b977e0ffab394711b780c2cea0ec03ba",
+  "status": "converged",
+  "reason": "absolute MSE tolerance reached (mock only)",
+  "mode": "mock",
+  "measured": false,
+  "selected_drive": "record-000033.json",
+  "selection": "best_observed",
+  "best_observed_drive": "record-000033.json",
+  "last_observed_drive": "record-000033.json",
+  "unobserved_candidate_id": null,
+  "last_update_raw": "candidate-000032.json",
+  "measurement_attempts": 11,
+  "completed_observations": 11,
+  "accepted_observations": 11,
+  "observation_cost_spent": 11.0,
+  "elapsed_seconds": 0.03239781099546235,
+  "latch_tripped": false,
+  "latch_reason": null,
+  "teacher_status": "synthetic mock only; not a measured PA teacher"
+}

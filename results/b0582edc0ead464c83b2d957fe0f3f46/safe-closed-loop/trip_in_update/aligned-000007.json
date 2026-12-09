@@ -1,0 +1,32 @@
+{
+  "record_id": "trip_in_update-capture-0-aligned-drive",
+  "role": "drive",
+  "provenance": "mock",
+  "waveform_id": "toy-tone-107",
+  "capture_group_id": "toy-capture-107",
+  "operating_point_id": "toy-digital-only",
+  "sample_rate_hz": 1000000.0,
+  "units": "digital_envelope",
+  "reference_plane": "mock SG digital envelope",
+  "valid_start": 0,
+  "valid_stop": 416,
+  "alignment_rule_id": "fixed-fractional-complex-v2:PA-bypass-fixed-path",
+  "alignment_basis": "calibration",
+  "delay_samples": 0,
+  "phase_rad": 0,
+  "applied_gain": 1,
+  "target_linear_gain": 1,
+  "normalization_history": [],
+  "source_path": "generated:complex-tone",
+  "source_format": "in-memory-complex128",
+  "trigger_or_time": "seed-107",
+  "corresponding_drive_id": null,
+  "ilc_trajectory_id": "ilc-66dfdf600df1477cbf1a825a32689701",
+  "bin_file": "aligned-000007.bin",
+  "samples": 416,
+  "bin_format": {
+    "dtype": "float64",
+    "endian": "little",
+    "interleave": "IQ"
+  }
+}

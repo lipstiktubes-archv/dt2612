@@ -1,0 +1,79 @@
+{
+  "manifest_id": "PA-bypass-fixed-path",
+  "basis": "calibration",
+  "reference_id": "path-calibration-reference",
+  "observation_id": "path-calibration-acquisition",
+  "reference_source": "independent PA-bypass analytic pilot",
+  "observation_source": "independent PA-bypass analytic pilot",
+  "sample_rate_hz": 1000000.0,
+  "samples": 768,
+  "pilot": [
+    96,
+    672
+  ],
+  "allowed_lags": [
+    -3,
+    3
+  ],
+  "lag_samples": 0.24999994261603845,
+  "forward_gain_real": 1.2999997821032172,
+  "forward_gain_imag": 0.2000014626343662,
+  "reference_units": "digital_envelope",
+  "reference_plane": "mock SG digital envelope",
+  "observation_units": "digital_envelope",
+  "observation_plane": "mock SG digital envelope",
+  "target_linear_gain": 1,
+  "min_samples": 64,
+  "min_abs_gain": 1e-08,
+  "min_correlation": 0.999,
+  "ambiguity_tolerance": 1e-10,
+  "lag_scores": [
+    [
+      -3,
+      0.08231769380895841
+    ],
+    [
+      -2,
+      0.2764650718321244
+    ],
+    [
+      -1,
+      0.3830701644494164
+    ],
+    [
+      0,
+      0.9673460105988002
+    ],
+    [
+      1,
+      0.7303645291378369
+    ],
+    [
+      2,
+      0.2008468644741869
+    ],
+    [
+      3,
+      0.2378318706889527
+    ]
+  ],
+  "version": "fixed-fractional-complex-v2",
+  "fractional_bandwidth": 0.3,
+  "integer_lag_samples": 0,
+  "fractional_lag_samples": 0.24999994261603845,
+  "interpolation_method": "kaiser-windowed-sinc",
+  "interpolation_taps": 65,
+  "kaiser_beta": 8.6,
+  "delay_tolerance_samples": 1e-07,
+  "max_amplitude_error": 5e-05,
+  "max_phase_error_rad": 5e-05,
+  "max_out_of_band_energy": 0.001,
+  "response_amplitude_error": 3.556072881272243e-06,
+  "response_phase_error_rad": 7.0867085083729785e-06,
+  "refined_correlation": 0.9999999999950155,
+  "estimator": "integer-and-eighth-grid-all-local-minima-golden-section",
+  "fractional_grid_step_samples": 0.125,
+  "boundary_margin_samples": 0.0001,
+  "common_mask_policy": "intersection-reference-drive-real-observation-support",
+  "response_grid_points": 4097
+}

@@ -1,0 +1,161 @@
+{
+  "schema": "dpd-run-source-v1",
+  "source": "synthetic_mock_ilc_fractional_toy",
+  "source_versions": [
+    {
+      "partition": "train_residual",
+      "records": {
+        "target": {
+          "metadata": "dataset/record-000000.json",
+          "metadata_sha256": "326e252df94e61e4ee885035b05ec6c7977189794dfe2049c759cf288b665660",
+          "binary": "dataset/record-000000.bin",
+          "file_sha256": "101b5c5fe5b33032c5e1faa8b25b11641da2c01feb485b58af06fe6154450f8c",
+          "record_id": "synthetic-carrier-w0-target"
+        },
+        "teacher": {
+          "metadata": "dataset/record-000001.json",
+          "metadata_sha256": "a545ca0e5df6883eb14d31194e1a1edb8c7863b3383d1a786c27d330b3c88019",
+          "binary": "dataset/record-000001.bin",
+          "file_sha256": "eef7b4e8837cef93fe173c73bf063fe1005ee28f361d8564340638a5bdbdd70e",
+          "record_id": "ilc-0c7d91d270f84d26a015373cf35b4a57-drive-5"
+        }
+      }
+    },
+    {
+      "partition": "train_residual",
+      "records": {
+        "target": {
+          "metadata": "dataset/record-000002.json",
+          "metadata_sha256": "6e4206c8642efc9a438e5d2295d6dd81939620b90634137de9e39d8548118957",
+          "binary": "dataset/record-000002.bin",
+          "file_sha256": "78fcd6cb22d9f7d2b667a4cb85c31cb0c90294b793d74719bffbd3fb8fee2011",
+          "record_id": "synthetic-carrier-w1-target"
+        },
+        "teacher": {
+          "metadata": "dataset/record-000003.json",
+          "metadata_sha256": "edaef043c83a4dfad85fe53a33eb6f760a41f1807274d1e21d3ed296c07d812e",
+          "binary": "dataset/record-000003.bin",
+          "file_sha256": "2474d0ee570ee085510019aa8dc59d7ee6dbf3fb2e7920e30254f315bcdef3a7",
+          "record_id": "ilc-3e1aa86932904441b0cc7722cd188790-drive-5"
+        }
+      }
+    },
+    {
+      "partition": "train_front",
+      "records": {
+        "target": {
+          "metadata": "dataset/record-000004.json",
+          "metadata_sha256": "03e43bc82eb4de3bc04d7ed5bfd8d903bbfb2f113a12416dbb0b0f936cee6324",
+          "binary": "dataset/record-000004.bin",
+          "file_sha256": "a96d8a718bdd6722075e66e89cb1d3309de233a13d41d4739122fba411de46c1",
+          "record_id": "synthetic-carrier-w2-target"
+        },
+        "teacher": {
+          "metadata": "dataset/record-000005.json",
+          "metadata_sha256": "b7b71327a27c1f5f2bd3e7976b10ea07cff938f2a14eb0a457d749652825532e",
+          "binary": "dataset/record-000005.bin",
+          "file_sha256": "4dd736be3553525167a10d076592991d5bf79f1f1ad4996b63e1546cc39728b5",
+          "record_id": "ilc-d5df5020ae48458286a32df69249387c-drive-5"
+        }
+      }
+    },
+    {
+      "partition": "test",
+      "records": {
+        "target": {
+          "metadata": "dataset/record-000006.json",
+          "metadata_sha256": "9a04a5473e0668d60f9752ebbed50d775a244da9adff052ca48bc9a035222add",
+          "binary": "dataset/record-000006.bin",
+          "file_sha256": "56411bdd00b9a0e81e70438bc0f777c69db45abf657b40f61624b855649cc445",
+          "record_id": "synthetic-carrier-w3-target"
+        },
+        "teacher": {
+          "metadata": "dataset/record-000007.json",
+          "metadata_sha256": "72bb4051c9111fdbbc10875573fa4b9b0354895599dc470de3f4a79f9fbe9233",
+          "binary": "dataset/record-000007.bin",
+          "file_sha256": "61667588134b238eb45ae207d69b9dfe2350a1234557efdb824e736143ae3da5",
+          "record_id": "ilc-82ad15d8d86546eea0dd76e57f1afb19-drive-5"
+        }
+      }
+    },
+    {
+      "partition": "validation",
+      "records": {
+        "target": {
+          "metadata": "dataset/record-000008.json",
+          "metadata_sha256": "57d37f99332259553e4625a1c071751d3726b0a84f5f22b40a08e188027ec20c",
+          "binary": "dataset/record-000008.bin",
+          "file_sha256": "3c1d3bf4c3442a8e566295411a8e7b1f617dee0817567d8892f3086d7e7c8649",
+          "record_id": "synthetic-carrier-w4-target"
+        },
+        "teacher": {
+          "metadata": "dataset/record-000009.json",
+          "metadata_sha256": "e37c515581ab68418becc297b81cbb31d99d01fb16aad4c5421d0c9254281056",
+          "binary": "dataset/record-000009.bin",
+          "file_sha256": "c99fdf950f627a1420af4b8baee628d42fce0ffcdeae039ebb7bbb2e6dbfdc15",
+          "record_id": "ilc-3ed2ee202b1f4d7ab0298cd09da5ebcf-drive-5"
+        }
+      }
+    },
+    {
+      "partition": "train_front",
+      "records": {
+        "target": {
+          "metadata": "dataset/record-000010.json",
+          "metadata_sha256": "e57f047274055e61561bd90b290d7949dd93692cc7b4c639db2249af21ccaf48",
+          "binary": "dataset/record-000010.bin",
+          "file_sha256": "1416f708caa16d58e5e7a9ea7080df42a281145df8285cd25318cc215d4630c8",
+          "record_id": "synthetic-carrier-w5-target"
+        },
+        "teacher": {
+          "metadata": "dataset/record-000011.json",
+          "metadata_sha256": "b47f78d6879ffd90d4ee2ef3939039318d304fcfb2b72e326a9e74b040226e67",
+          "binary": "dataset/record-000011.bin",
+          "file_sha256": "b57fd29a68b4cef37baef7715e360644357e1bdcc00d70386c5accf7242df7b1",
+          "record_id": "ilc-b18684338d2245a5ba730d701210dbc2-drive-5"
+        }
+      }
+    },
+    {
+      "partition": "test",
+      "records": {
+        "target": {
+          "metadata": "dataset/record-000012.json",
+          "metadata_sha256": "4e211ba2d21f369578a3634a6e3f40c7adfe5f0d7445c79d1426a63d4a63edf0",
+          "binary": "dataset/record-000012.bin",
+          "file_sha256": "c9140efc6f2fd8cc4743f92eab624c6f4d5c335fbac9e9c1d6071fc5d504904f",
+          "record_id": "synthetic-carrier-w6-target"
+        },
+        "teacher": {
+          "metadata": "dataset/record-000013.json",
+          "metadata_sha256": "aa86996231cf680d892ded20328d9f718bbe4456e7dd1ba57c2718aa1dc9ede5",
+          "binary": "dataset/record-000013.bin",
+          "file_sha256": "a7b5b2052887dc5939612a069f1cc54db91596df453feebae2e089c04cdf2095",
+          "record_id": "ilc-deb7f7fc8cc34ea99a4f97f11f9d668e-drive-5"
+        }
+      }
+    },
+    {
+      "partition": "validation",
+      "records": {
+        "target": {
+          "metadata": "dataset/record-000014.json",
+          "metadata_sha256": "980fae5641496d0d24aa338565d05d7ec0737961dc8d45356c37e2266cc3d433",
+          "binary": "dataset/record-000014.bin",
+          "file_sha256": "6ea9eda571eb1d9dfc66145ccab8a5b03535a608c30081171e2f9d63ff224d57",
+          "record_id": "synthetic-carrier-w7-target"
+        },
+        "teacher": {
+          "metadata": "dataset/record-000015.json",
+          "metadata_sha256": "de2981ef223ce43d9d176d12e3e904ae6dda43dd284aecdc77cde6a7f7707e5e",
+          "binary": "dataset/record-000015.bin",
+          "file_sha256": "b5cf4d7ab5f131ba83ad59c37f9d80983f647ca7086d948853345ba1b2a6df6b",
+          "record_id": "ilc-f86b70c294334e9e9e8e257ee3f7ed5b-drive-5"
+        }
+      }
+    }
+  ],
+  "source_kind": "synthetic mock snapshots; NOT external xorg.wv",
+  "external_original_versions": [],
+  "overwritten_originals": false
+}

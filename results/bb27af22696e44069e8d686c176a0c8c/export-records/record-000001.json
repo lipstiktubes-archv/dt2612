@@ -1,0 +1,32 @@
+{
+  "record_id": "export-frame-ii-synthetic-carrier-w3:mock-capture-1",
+  "role": "observed_pa_output",
+  "provenance": "mock",
+  "waveform_id": "export-frame-synthetic-carrier-w3",
+  "capture_group_id": "new-playback-frame",
+  "operating_point_id": "FICTIONAL-mock-SG-not-PA",
+  "sample_rate_hz": 1000000.0,
+  "units": "digital_envelope",
+  "reference_plane": "mock_echo_not_RF",
+  "valid_start": 0,
+  "valid_stop": 254,
+  "alignment_rule_id": "identity-v1",
+  "alignment_basis": "none",
+  "delay_samples": 0.0,
+  "phase_rad": 0.0,
+  "applied_gain": 1.0,
+  "target_linear_gain": 1.0,
+  "normalization_history": [],
+  "source_path": "/home/orca/projects/dpd-comparison/artifacts/comparison/workflow-runs/bb27af22696e44069e8d686c176a0c8c/sa-echo.bin",
+  "source_format": "bin",
+  "trigger_or_time": "mock:1",
+  "corresponding_drive_id": "export-frame-ii-synthetic-carrier-w3",
+  "ilc_trajectory_id": null,
+  "bin_file": "record-000001.bin",
+  "samples": 254,
+  "bin_format": {
+    "dtype": "float64",
+    "endian": "little",
+    "interleave": "IQ"
+  }
+}

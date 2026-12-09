@@ -1,0 +1,32 @@
+{
+  "record_id": "fractional-acquisition-43-ilc-f86b70c294334e9e9e8e257ee3f7ed5b-drive-1-aligned-output",
+  "role": "observed_pa_output",
+  "provenance": "mock",
+  "waveform_id": "synthetic-carrier-w7",
+  "capture_group_id": "capture-7",
+  "operating_point_id": "synthetic-only",
+  "sample_rate_hz": 1000000.0,
+  "units": "digital-arbitrary",
+  "reference_plane": "digital-reference",
+  "valid_start": 0,
+  "valid_stop": 416,
+  "alignment_rule_id": "fixed-fractional-complex-v2:PA-bypass-fixed-path",
+  "alignment_basis": "calibration",
+  "delay_samples": 0.24999994261603845,
+  "phase_rad": -0.1526504526750468,
+  "applied_gain": 0.7602859171992538,
+  "target_linear_gain": 1,
+  "normalization_history": [],
+  "source_path": "synthetic:independent-continuous-finite-sinc-PA/RX",
+  "source_format": "analytic real-time samples",
+  "trigger_or_time": "iteration-1",
+  "corresponding_drive_id": "fractional-acquisition-43-ilc-f86b70c294334e9e9e8e257ee3f7ed5b-drive-1-aligned-drive",
+  "ilc_trajectory_id": "ilc-f86b70c294334e9e9e8e257ee3f7ed5b",
+  "bin_file": "aligned-000011.bin",
+  "samples": 416,
+  "bin_format": {
+    "dtype": "float64",
+    "endian": "little",
+    "interleave": "IQ"
+  }
+}
