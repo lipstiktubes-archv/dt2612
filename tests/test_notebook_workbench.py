@@ -1,4 +1,7 @@
-"""Bounded workbench contracts; never launches training, a kernel or equipment."""
+"""Archived workbench regression; current entrypoints are scenario notebooks.
+
+No training, kernel or equipment is launched by these retained historical checks.
+"""
 import json
 from pathlib import Path
 
@@ -9,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def cells():
-    return {c['id']: ''.join(c['source']) for c in json.loads((ROOT / 'comparison.ipynb').read_text())['cells'] if c['cell_type'] == 'code'}
+    path = ROOT / 'docs/reports/comparison.workbench.previous.ipynb'
+    return {c['id']: ''.join(c['source']) for c in json.loads(path.read_text())['cells'] if c['cell_type'] == 'code'}
 
 
 def test_visible_steps_and_no_runner():

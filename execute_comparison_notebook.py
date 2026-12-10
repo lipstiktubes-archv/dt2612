@@ -1,7 +1,7 @@
-"""Execute editable comparison.ipynb once in a fresh existing-venv Unix IPC kernel.
+"""Execute read-only comparison.ipynb in a fresh existing-venv Unix IPC kernel.
 
-Default workload is one small selected-model fit and one bounded mock ILC,
-not the historical 48-ILC/ten-model runner. VS Code Windows uses its own kernel.
+Loads selected scenario results and saves a new comparison; no fit/ILC/TX.
+For cross-platform headless use execute_scenario_notebook.py comparison.ipynb.
 """
 import json
 import os
@@ -20,7 +20,7 @@ def main():
     parser.add_argument('--output-notebook',default='comparison.workbench.executed.ipynb')
     args=parser.parse_args()
     if args.resume_from is not None or args.reuse_comparison is not None:
-        parser.error('Historical runner flags are not workbench controls; edit SAVED_RUN/DO_FIT in the notebook')
+        parser.error('Historical runner flags are unsupported; select RESULT_PATHS in comparison.ipynb')
     root=Path(__file__).resolve().parent
     runtime=root/'.runtime'/'comparison-notebook'
     kernel_root=runtime/'jupyter'
