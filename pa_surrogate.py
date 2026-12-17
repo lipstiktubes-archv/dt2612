@@ -10,10 +10,10 @@ from pathlib import Path
 import shutil
 import uuid
 import numpy as np
-from dpd_common import integer, validate_iq
+from pa_common import integer, validate_iq
 from pa_surrogate_data import (canonical, identity, write_json, validate_split,
                                 checked_file, leakage_keys)
-from signal_catalog import digest
+from pa_common import digest
 
 
 def memory_features(u, *, orders, memory):

@@ -1,8 +1,8 @@
 """Small explicitly SYNTHETIC PA sources for offline API/Notebook verification."""
 from pathlib import Path
 import numpy as np
-from dpd_common import BinFormat, integer
-from waveform_io import Waveform, write_bin
+from pa_common import BinFormat, integer
+from pa_waveform_io import Waveform, write_bin
 
 
 def synthetic_sources(directory, *, seed, samples=512):

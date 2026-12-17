@@ -1,0 +1,16 @@
+{
+  "schema": "pa-only-tracked-tree-v1",
+  "historical_evidence_commit": "66eaa2be190d6e048e6bc0fa6393e579d17c31af",
+  "categories": {
+    "pa_code": ["pa_surrogate.py", "pa_surrogate_data.py", "pa_surrogate_fixture.py"],
+    "minimal_pure_runtime": ["pa_common.py", "pa_waveform_io.py", "pa_interpolation.py", "data_contract.py"],
+    "notebook_and_runner": ["notebooks/pa_surrogate.ipynb", "execute_scenario_notebook.py"],
+    "configuration": [".gitignore", "pyproject.toml", "requirements-pa.txt"],
+    "user_documentation_and_example": ["README.md", "docs/PA_SURROGATE_GUIDE.ko.md", "docs/examples/pa_surrogate_pair.template.json"],
+    "targeted_tests": ["tests/test_pa_surrogate.py", "tests/test_pa_boundary.py"],
+    "historical_pa_evidence_only": ["docs/reports/PA_SURROGATE_VERIFICATION.ko.md", "docs/reports/PA_SURROGATE_PUBLICATION.json", "docs/reports/PA_SURROGATE_SHA256SUMS", "results/notebooks/pa_surrogate.synthetic.executed.ipynb", "results/pa-surrogate-c0df0969eb314ab380c6a944d2f09be5/summary.json"],
+    "current_clean_tree_evidence": ["docs/reports/PA_ONLY_VERIFICATION.ko.md", "docs/reports/pa-only.synthetic.executed.ipynb", "docs/reports/pa-only.summary.json", "docs/reports/pa-only.pytest.txt"],
+    "tracked_tree_inventory": ["PA_ONLY_FILES.json"]
+  },
+  "note": "Historical PA_SURROGATE_* files and results are byte-preserved evidence of 66eaa2b, not current validation; their old paths/hashes describe that commit. Current evidence is PA_ONLY/pa-only only. Original signals, model weights, unrelated files and bulk results are not tracked."
+}

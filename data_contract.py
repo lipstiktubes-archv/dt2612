@@ -1,8 +1,8 @@
-"""Proposed comparison data contracts, not approved model mathematics or metrics."""
+"""Pure immutable IQ records and connected-group split used by PA surrogate."""
 from dataclasses import dataclass
 import math
 import numpy as np
-from dpd_common import validate_iq, positive, integer
+from pa_common import validate_iq, positive, integer
 
 
 @dataclass(frozen=True)
@@ -116,16 +116,3 @@ def grouped_split(records, *, seed, train=0.6, validation=0.2):
         result[name] = [record_id for i in indices for record_id in groups[i]]
     result['status'] = 'partitioned_not_scored'
     return result
-
-
-def output_eligibility(output, candidate_drive):
-    """Provenance gate only; does not calculate NMSE/ACLR or assert PA performance."""
-    if output.role != 'observed_pa_output' or candidate_drive.role != 'drive':
-        raise ValueError('Expected observed output and actual drive records')
-    same_context = all(getattr(output, k) == getattr(candidate_drive, k) for k in
-                       ('waveform_id', 'capture_group_id', 'operating_point_id'))
-    if output.corresponding_drive_id != candidate_drive.record_id or not same_context:
-        return {'status': 'unevaluated', 'reason': 'Output was not observed for this candidate drive'}
-    if output.provenance == 'unevaluated' or output.provenance != candidate_drive.provenance:
-        return {'status': 'unevaluated', 'reason': 'Missing or inconsistent source provenance'}
-    return {'status': 'eligible_not_scored', 'provenance': output.provenance}

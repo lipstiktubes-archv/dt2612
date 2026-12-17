@@ -4,7 +4,7 @@
 
 **[`notebooks/pa_surrogate.ipynb`](../notebooks/pa_surrogate.ipynb)를 여세요.** 이 Notebook은 사용자 로컬에 있는 **실제 PA 인가 입력 u → 그 입력에 대응한 관측 출력 y**로 forward 모델을 만드는 코드입니다. 목표 신호 → DPD teacher/inverse 모델이 아닙니다. 회사 파일을 외부로 보내거나 이 서버에 업로드할 필요가 없습니다.
 
-1. VS Code에서 프로젝트 root 폴더를 열고 Notebook의 커널을 준비된 `.venv\Scripts\python.exe`로 선택합니다. 기존 환경이 동작하면 재설치하지 마세요. NumPy/SciPy 기반이며 torch/OpenDPD가 필요하지 않습니다.
+1. VS Code에서 프로젝트 root 폴더를 열고 Notebook의 커널을 준비된 `.venv\Scripts\python.exe`로 선택합니다. 기존 환경이 동작하면 재설치하지 마세요. NumPy 기반이며 SciPy/matplotlib/torch/OpenDPD가 필요하지 않습니다.
 2. 먼저 기본 `SYNTHETIC=True`로 **Run All** 하면 작은 합성 fixture가 등록·학습·평가·저장·추가학습·승격/거부까지 실행됩니다. 실측 PA 모델이나 실측 성능을 제공하는 demo가 아닙니다.
 3. 사용자 파일은 아래 JSON template를 복사하여 경로/형식/조건/정렬을 편집한 뒤 `SYNTHETIC=False`, `MEASURED_DECLARATIONS=[...]`로 선택합니다. 각 pair 하나마다 JSON 하나를 작성합니다.
 4. 기본 `REGISTRY=RUN/'registry'`는 run별 독립 비교입니다. 계속 사용하는 모델 registry는 **최초 실행 전에** `REGISTRY=ROOT/'results'/'my-pa-registry'`처럼 고정 경로로 지정하세요. 이후 세션에서는 아래의 기존 상태 재사용 절차를 따릅니다.
@@ -18,6 +18,30 @@ PowerShell에서 기존 Python 환경 확인 및 headless 실행을 선택할 �
 ```
 
 출력 파일은 새 이름이어야 합니다. 전체 Notebook을 다시 실행하면 새 UUID run이 생기지만 **같은 run의 저장 셀만 반복**하면 기존 파일 보호 때문에 `FileExistsError`가 납니다. 과거 모델/원본/고정 결과를 지우거나 덮어쓰지 마세요. Notebook을 root 또는 `notebooks`에서 시작합니다.
+
+### 새 Windows PC에서 처음 준비하는 경우에만
+
+Python 3.12 이상과 VS Code Python/Jupyter 확장을 준비합니다. 기존 환경이 동작하면 아래 설치를 반복하지 않습니다. 이 정리 작업에서는 새 환경/설치를 수행하지 않았습니다.
+
+```powershell
+python --version
+uv venv .venv
+uv pip install --python .venv -r requirements-pa.txt
+```
+
+`requirements-pa.txt`는 PA runtime + Notebook/표적 검사 직접 의존성 pin이며 전체 transitive lock은 아닙니다. 회사 Windows에서의 native 실행/설치는 별도 미검증입니다. 커널 목록에 없으면 Select Another Kernel → Python Environments → Enter interpreter path에서 `.venv\Scripts\python.exe`를 선택하세요.
+
+### 회사 CA 환경
+
+IT가 제공한 실제 PEM 파일을 확인한 뒤 **현재 PowerShell 세션에만** 설정합니다. 아래 예제 경로는 실제 회사 인증서 경로로 바꾸세요.
+
+```powershell
+$env:SSL_CERT_FILE = 'C:\certificates\company-ca.pem'
+$env:REQUESTS_CA_BUNDLE = $env:SSL_CERT_FILE
+uv pip install --python .venv -r requirements-pa.txt
+```
+
+도구별 CA 설정은 회사 정책을 따르세요. **TLS 검증 비활성화나 `--trusted-host` 우회는 하지 마세요.** 동작하는 환경을 삭제할 필요가 없으며 인증서/credential을 저장소에 넣지 않습니다.
 
 ## 사용자 로컬 파일과 JSON 선언 만들기
 
@@ -45,7 +69,7 @@ Copy-Item docs/examples/pa_surrogate_pair.template.json signals/incoming/iter0.p
 | BIN `sample_rate_hz` | 실제 positive finite Hz. unknown은 학습 read/등록에 사용할 수 없음 |
 | WV schema | `{}`로 두면 지원 header의 CLOCK/SAMPLES 사용. 선택적으로 `sample_rate_hz`, `expected_samples`만 선언하여 일치 검증 |
 
-WV는 기존 `waveform_io.read_wv`의 **TYPE=SMU-WV,0 / 단일 비압축 segment / signed little-endian int16 interleaved I,Q** subset만 지원합니다. CLOCK와 byte count를 검증하며 digital `(I+jQ)/32768`로 읽습니다. `LEVEL OFFS`는 원래 값/문자열을 보존할 뿐 RF gain/전력 교정에 적용하지 않습니다. checksum/encryption/다중 segment/unknown tag는 추측하지 않고 거부합니다. 기존 근거: `docs/history/WAVEFORM_IO_REPORT.ko.md` 및 `docs/history/artifacts/xorg_report.ko.md`의 R&S 1GP62_2E/1EF85/7BM79 기록. 모든 WV 변형의 적합 인증은 아닙니다.
+WV는 `pa_waveform_io.read_wv`의 **TYPE=SMU-WV,0 / 단일 비압축 segment / signed little-endian int16 interleaved I,Q** subset만 지원합니다. CLOCK와 byte count를 검증하며 digital `(I+jQ)/32768`로 읽습니다. `LEVEL OFFS`는 원래 값/문자열을 보존할 뿐 RF gain/전력 교정에 적용하지 않습니다. checksum/encryption/다중 segment/unknown tag는 추측하지 않고 거부합니다. 이전 reader에서 BIN/WV 경계만 추출했으며 기존 근거는 [66eaa2b의 WAVEFORM_IO_REPORT](https://github.com/lipstiktubes-archv/dt2612/blob/66eaa2be190d6e048e6bc0fa6393e579d17c31af/docs/history/WAVEFORM_IO_REPORT.ko.md) 및 해당 commit의 xorg_report에 기록된 R&S 1GP62_2E/1EF85/7BM79입니다. 과거 문서는 현재 실행 선행조건이 아니며 모든 WV 변형의 적합 인증은 아닙니다.
 
 형식이 불명확한 BIN은 `diagnose_bin(path, header_bytes=..., sample_rate_hz=None 또는 known_rate)`로 먼저 진단할 수 있습니다. 결과는 dtype32/64 × endian × IQ/planar 후보와 finite/peak/RMS/spectral peak 통계입니다. **통계가 그럴듯하다고 정답 형식/역할을 확정하지 않습니다.** exporter 설정을 확인하여 schema를 명시한 후 `read_source(path, schema)`를 사용합니다. 기본 한 파일 상한은 64 MiB/8,000,000 complex samples이며 초과는 구체적인 오류로 중단합니다. 자동 분할·다운샘플링은 없습니다.
 
@@ -78,7 +102,7 @@ WV는 기존 `waveform_io.read_wv`의 **TYPE=SMU-WV,0 / 단일 비압축 segment
 
 `align_pair`는 고정 설정만 적용합니다. PA의 선형 gain/AM-AM/AM-PM이 남도록 **출력만 RMS/peak로 정규화하거나 holdout별 complex gain을 맞추지 않습니다**. phase는 PA 자체 AM-PM을 지우는 용도로 추정하면 안 됩니다. 단위/기준면이 바뀌는 RF calibration을 했다고 표시하지 않습니다.
 
-Fractional은 65-tap Kaiser-windowed sinc의 실제 context 32 samples와 기존 `alignment.interpolation_response` 품질 계약을 사용합니다. 실제 Hann spectrum의 대역 밖 energy gate도 검사합니다. wideband/범위 밖/부족한 context는 실패합니다. 원 input index, output 중심 index와 fractional 좌표, 실제 FIR support, kernel을 저장하며 circular roll/zero padding은 점수에 들어가지 않습니다. 저장된 `valid-iq-indices.npz`에는 정렬 유효 구간, MP model의 추가 invalid prefix는 `MEMORY-1`입니다.
+Fractional은 65-tap Kaiser-windowed sinc의 실제 context 32 samples와 `pa_interpolation.interpolation_response` 품질 계약을 사용합니다. 실제 Hann spectrum의 대역 밖 energy gate도 검사합니다. wideband/범위 밖/부족한 context는 실패합니다. 원 input index, output 중심 index와 fractional 좌표, 실제 FIR support, kernel을 저장하며 circular roll/zero padding은 점수에 들어가지 않습니다. 저장된 `valid-iq-indices.npz`에는 정렬 유효 구간, MP model의 추가 invalid prefix는 `MEMORY-1`입니다.
 
 ## Notebook 셀별 조작과 반환
 

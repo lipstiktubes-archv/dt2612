@@ -12,11 +12,10 @@ from pathlib import Path
 import shutil
 import tempfile
 import numpy as np
-from dpd_common import BinFormat, integer, positive, validate_iq
-from waveform_io import Waveform, IOLimits, read_bin, read_wv
-from signal_catalog import digest
+from pa_common import BinFormat, integer, positive, validate_iq, digest
+from pa_waveform_io import Waveform, IOLimits, read_bin, read_wv
 from data_contract import IQRecord, grouped_split
-from alignment import interpolation_response
+from pa_interpolation import interpolation_response
 
 
 def canonical(value):
@@ -55,7 +54,7 @@ def read_source(path, schema):
     """Read explicit BIN schema or supported WV subset without changing original.
 
     BIN requires dtype/endian/interleave/header_bytes/count/rate. Header bytes
-    are stripped only into private staging for the existing waveform_io reader.
+    are stripped only into private staging for the PA waveform reader.
     WV uses embedded CLOCK; caller's rate/count overrides must agree exactly.
     """
     path = Path(path)

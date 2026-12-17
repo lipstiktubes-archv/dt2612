@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import numpy as np
 import pytest
-from dpd_common import BinFormat, write_bin
+from pa_common import BinFormat, write_bin
 from pa_surrogate_data import (diagnose_bin, read_source, register_pair, load_pair,
                                align_pair, freeze_split, extend_training, validate_split)
 from pa_surrogate import (fit_forward, evaluate, save_model, load_model,
@@ -226,7 +226,7 @@ def test_pointer_binding_tamper_and_windows_lock_closure(tmp_path, monkeypatch):
 
 
 def test_wv_subset_and_unsupported_or_nonfinite_sources(tmp_path):
-    from waveform_io import Waveform, write_wv
+    from pa_waveform_io import Waveform, write_wv
     z = (.1*np.exp(2j*np.pi*.07*np.arange(128))).astype(complex)
     wv = tmp_path/'SYNTHETIC-known.wv'
     write_wv(Waveform(z,2e6),wv,level_offs=(8.13,0.),rounding='nearest_ties_even')
