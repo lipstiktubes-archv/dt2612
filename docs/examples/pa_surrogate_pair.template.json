@@ -1,0 +1,56 @@
+{
+  "input_path": "C:/EDIT/project/signals/incoming/iter0-u.bin",
+  "output_path": "C:/EDIT/project/signals/incoming/iter0-y.bin",
+  "input_schema": {
+    "dtype": "float32",
+    "endian": "little",
+    "interleave": "IQ",
+    "header_bytes": 0,
+    "expected_samples": null,
+    "sample_rate_hz": null
+  },
+  "output_schema": {
+    "dtype": "float32",
+    "endian": "little",
+    "interleave": "IQ",
+    "header_bytes": 0,
+    "expected_samples": null,
+    "sample_rate_hz": null
+  },
+  "metadata": {
+    "pair_id": "EDIT-pair-iter0",
+    "provenance": "measured",
+    "waveform_id": "EDIT-same-source-waveform-use-same-ID",
+    "trajectory_id": "EDIT-same-ILC-trajectory-use-same-ID",
+    "capture_group_id": "EDIT-related-capture-use-same-ID",
+    "frame_id": "EDIT-frame0",
+    "iteration": 0,
+    "time_origin": "EDIT-actual-time-or-common-sample-origin",
+    "version": "1",
+    "conditions": {
+      "center_frequency_hz": "unknown",
+      "bandwidth_hz": "unknown",
+      "drive_setting": "unknown",
+      "output_setting": "unknown",
+      "temperature_c": "unknown",
+      "instrument_chain": "unknown"
+    },
+    "conditions_confirmed": false,
+    "input_units": "EDIT-input-digital-or-calibrated-unit",
+    "output_units": "EDIT-output-digital-or-calibrated-unit",
+    "input_plane": "EDIT-actual-drive-reference-plane",
+    "output_plane": "EDIT-actual-observation-reference-plane",
+    "drive_id": "EDIT-actual-drive-iter0",
+    "corresponding_drive_id": "EDIT-actual-drive-iter0",
+    "input_role": "actual_pa_input",
+    "output_role": "observed_pa_output"
+  },
+  "alignment": {
+    "delay_samples": null,
+    "phase_rad": null,
+    "common_scale": null,
+    "basis": "independent_calibration",
+    "evidence": "EDIT-frozen-setting-source-and-independent-calibration-or-training-evidence",
+    "bandwidth": null
+  }
+}

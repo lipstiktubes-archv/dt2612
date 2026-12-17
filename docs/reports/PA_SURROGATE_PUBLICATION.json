@@ -1,0 +1,48 @@
+{
+  "schema": "pa-surrogate-publication-v1",
+  "repository": "https://github.com/lipstiktubes-archv/dt2612",
+  "branch": "feat/pa-surrogate",
+  "base_commit": "ba163940161e53263ff7f0f961086d6287d71f7e",
+  "implementation": "Standalone NumPy memory-polynomial LS/Ridge PA forward baseline; not OpenDPD integration or a neural model",
+  "source_files": [
+    "pa_surrogate.py",
+    "pa_surrogate_data.py",
+    "pa_surrogate_fixture.py",
+    "notebooks/pa_surrogate.ipynb",
+    "docs/examples/pa_surrogate_pair.template.json",
+    "docs/PA_SURROGATE_GUIDE.ko.md",
+    "docs/USER_GUIDE.ko.md",
+    "tests/test_pa_surrogate.py"
+  ],
+  "evidence_files": [
+    "docs/reports/PA_SURROGATE_VERIFICATION.ko.md",
+    "docs/reports/PA_SURROGATE_SHA256SUMS",
+    "results/notebooks/pa_surrogate.synthetic.executed.ipynb",
+    "results/pa-surrogate-c0df0969eb314ab380c6a944d2f09be5/summary.json"
+  ],
+  "manifest_file": "docs/reports/PA_SURROGATE_PUBLICATION.json",
+  "verification_reused": {
+    "report": "docs/reports/PA_SURROGATE_VERIFICATION.ko.md",
+    "final_targeted_test_command": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/test_pa_surrogate.py",
+    "final_targeted_test_result": "11 passed in 1.54s; exit 0; no warnings (prior implementation worker report)",
+    "synthetic_notebook_runs": 1,
+    "notebook_result": "Saved successful execution; native reload exact; fixed holdout unchanged; candidate promotion and degraded-candidate rejection",
+    "historical_evidence_note": "Executed Notebook is retained byte-for-byte as historical synthetic evidence; its introductory Markdown predates the final local-code-delivery wording, while code cells match the final source Notebook according to the final targeted regression report",
+    "publication_audit": "All 11 existing SHA256 entries checked successfully; git diff --check passed; no new training, tests or Notebook execution",
+    "measured_training": "Not required and not run",
+    "windows_native_execution": "Not run on this Linux host"
+  },
+  "preserved_and_excluded": [
+    "main and existing tracked project content except the explicit guide entry on the feature branch",
+    "Existing release and tags",
+    "All unrelated dirty/untracked results and equipment artifacts",
+    "Original IQ files, measured data, generated source snapshots, model weights and bulk synthetic run artifacts",
+    "Secrets, credentials, environments and caches"
+  ],
+  "publication_verification_required": [
+    "Normal explicit feature-branch push only; no main push, force push, PR or merge",
+    "Local HEAD equals git ls-remote branch HEAD and GitHub branch API commit SHA",
+    "Read remote blobs and compare against local Git blob identities for every published file",
+    "Recheck main, existing release and tags remain unchanged"
+  ]
+}

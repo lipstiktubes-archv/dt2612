@@ -5,6 +5,8 @@
 **새 실험은 [`notebooks/scenario_i_gmp_dvr.ipynb`](../notebooks/scenario_i_gmp_dvr.ipynb) 또는 [`notebooks/scenario_ii_gmp_nn.ipynb`](../notebooks/scenario_ii_gmp_nn.ipynb)를 먼저 여세요.**
 **여러 실험의 표·그래프를 보는 메인 비교 입구는 root의 [`comparison.ipynb`](../comparison.ipynb)입니다.** 비교 Notebook은 학습이나 장비 동작을 하지 않습니다.
 
+**사용자 로컬 PA 입출력(u→y) 파일로 forward surrogate를 만들려면 [`notebooks/pa_surrogate.ipynb`](../notebooks/pa_surrogate.ipynb)와 [PA surrogate Windows 가이드](PA_SURROGATE_GUIDE.ko.md)를 사용하세요.** 기본은 합성 검증이며, 파일 업로드 없이 로컬 JSON 설정으로 등록·학습·추가 데이터 후보/회귀·승격 또는 이전 모델 유지를 실행합니다. DPD inverse/teacher 학습이나 실장비 승인은 아닙니다.
+
 1. VS Code로 **프로젝트 root 폴더**를 열고 준비된 `.venv` 커널을 선택합니다. 환경이 이미 동작하면 재설치하지 않습니다.
 2. i 또는 ii Notebook의 입력 셀에서 `DATASET`, `PLAN_PATH`, `TEST_INDEX`를 확인합니다. 기본은 저장된 mock 입력·관측 채택 teacher·고정 split·동결교정입니다.
 3. config 셀의 GMP/NN 파라미터를 확인하고 **Run All** 합니다. 직접 `fit`/`apply` → mock SG/SA → 새 mock PA 취득 → 정렬 → 저장까지 실행됩니다.
